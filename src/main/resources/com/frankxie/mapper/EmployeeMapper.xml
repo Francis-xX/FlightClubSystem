@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.EmployeeMapper">
+
+    <resultMap id="EmployeeResultMap" type="com.frankxie.pojo.Employee">
+        <id property="employeeAccount" column="employee_account"/>
+        <result property="employeePassword" column="employee_password"/>
+        <result property="employeeName" column="employee_name"/>
+        <result property="employeeGender" column="employee_gender"/>
+        <result property="employeeAge" column="employee_age"/>
+        <result property="employeePhone" column="employee_phone"/>
+        <result property="staff" column="staff"/>
+        <result property="salary" column="salary"/>
+        <result property="entryTime" column="entry_time"/>
+        <result property="employeeMessage" column="employee_message"/>
+        <result property="approvedCertificationCount" column="approved_certification_count"/>
+        <result property="highestCertifiedLevel" column="highest_certified_level"/>
+        <result property="certificationDisplay" column="certification_display"/>
+        <result property="certified" column="certified"/>
+    </resultMap>
+
+    <sql id="CertificationSummaryColumns">
+        COALESCE(cert.approved_certification_count, 0) AS approved_certification_count,
+        cert.highest_certified_level,
+        CASE
+            WHEN COALESCE(cert.approved_certification_count, 0) > 0 THEN 1
+            ELSE 0
+        END AS certified,
+        CASE
+            WHEN COALESCE(cert.approved_certification_count, 0) > 0 THEN
+                CONCAT('已认证',
+                    CASE
+                        WHEN cert.highest_certified_level IS NOT NULL AND cert.highest_certified_level != ''
+                        THEN CONCAT(' · ', cert.highest_certified_level)
+                        ELSE ''
+                    END,
+                    ' · ', cert.approved_certification_count, '项资质')
+            ELSE '未认证'
+        END AS certification_display
+    </sql>
+
+    <sql id="CertificationSummaryJoin">
+        LEFT JOIN (
+            SELECT
+                employee_account,
+                COUNT(*) AS approved_certification_count,
+                MAX(CASE coach_level
+                    WHEN '高级' THEN 3
+                    WHEN '中级' THEN 2
+                    WHEN '初级' THEN 1
+                    ELSE 0
+                END) AS max_level_rank,
+                CASE MAX(CASE coach_level
+                    WHEN '高级' THEN 3
+                    WHEN '中级' THEN 2
+                    WHEN '初级' THEN 1
+                    ELSE 0
+                END)
+                    WHEN 3 THEN '高级'
+                    WHEN 2 THEN '中级'
+                    WHEN 1 THEN '初级'
+                    ELSE NULL
+                END AS highest_certified_level
+            FROM coach_certification
+            WHERE review_status = '已通过'
+            GROUP BY employee_account
+        ) cert ON cert.employee_account = e.employee_account
+    </sql>
+
+    <select id="findAll" resultMap="EmployeeResultMap">
+        SELECT e.*, <include refid="CertificationSummaryColumns" />
+        FROM employee e
+        <include refid="CertificationSummaryJoin" />
+        ORDER BY e.employee_account ASC
+    </select>
+
+    <select id="findCoachList" resultMap="EmployeeResultMap">
+        SELECT e.*, <include refid="CertificationSummaryColumns" />
+        FROM employee e
+        <include refid="CertificationSummaryJoin" />
+        WHERE e.staff LIKE '%教练%' OR LOWER(e.staff) LIKE '%coach%'
+        ORDER BY COALESCE(cert.approved_certification_count, 0) DESC, e.employee_account ASC
+    </select>
+
+    <delete id="deleteByEmployeeAccount">
+        DELETE FROM employee WHERE employee_account = #{employeeAccount}
+    </delete>
+
+    <insert id="insertEmployee" parameterType="com.frankxie.pojo.Employee">
+        INSERT INTO employee (
+            employee_account,
+            employee_password,
+            employee_name,
+            employee_gender,
+            employee_age,
+            employee_phone,
+            staff,
+            salary,
+            entry_time,
+            employee_message
+        )
+        VALUES (
+            #{employeeAccount},
+            #{employeePassword},
+            #{employeeName},
+            #{employeeGender},
+            #{employeeAge},
+            #{employeePhone},
+            #{staff},
+            #{salary},
+            #{entryTime},
+            #{employeeMessage}
+        )
+    </insert>
+
+    <update id="updateEmployeeByEmployeeAccount" parameterType="com.frankxie.pojo.Employee">
+        UPDATE employee
+        SET
+            employee_name = #{employeeName},
+            employee_gender = #{employeeGender},
+            employee_age = #{employeeAge},
+            employee_phone = #{employeePhone},
+            staff = #{staff},
+            salary = #{salary},
+            entry_time = #{entryTime},
+            employee_message = #{employeeMessage}
+        WHERE employee_account = #{employeeAccount}
+    </update>
+
+    <select id="selectByEmployeeAccount" resultMap="EmployeeResultMap">
+        SELECT e.*, <include refid="CertificationSummaryColumns" />
+        FROM employee e
+        <include refid="CertificationSummaryJoin" />
+        WHERE e.employee_account = #{employeeAccount}
+    </select>
+
+    <select id="selectTotalCount" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM employee
+    </select>
+
+    <update id="updateEmployeeAccount">
+        UPDATE employee
+        SET employee_account = #{param2}
+        WHERE employee_account = #{param1}
+    </update>
+
+</mapper>

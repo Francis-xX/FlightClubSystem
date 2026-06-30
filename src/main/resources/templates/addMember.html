@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">添加会员</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/member/selMember}">会员管理</a></li>
+                    <li class="breadcrumb-item active">添加会员</li>
+                </ol>
+
+                <!-- 显示成功或错误消息 -->
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">会员信息</h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/member/addMember}" method="post" name="addForm" onsubmit="return beforeSubmit(this)">
+                            <div class="mb-3 row">
+                                <label for="memberAccount" class="col-sm-2 col-form-label text-end">会员账号/卡号：</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" id="memberAccount" name="memberAccount"
+                                           placeholder="卡号由系统自动生成" disabled>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="memberName" class="col-sm-2 col-form-label text-end">姓名：</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" id="memberName" name="memberName"
+                                           placeholder="请输入会员姓名" required>
+                                    <div class="invalid-feedback">请输入会员姓名！</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="memberPassword" class="col-sm-2 col-form-label text-end">密码：</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" id="memberPassword" name="memberPassword"
+                                           placeholder="初始密码123456" disabled>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="memberGender" class="col-sm-2 col-form-label text-end">性别：</label>
+                                <div class="col-sm-10">
+                                    <select class="form-select" id="memberGender" name="memberGender" required>
+                                        <option value="" disabled selected>请选择性别</option>
+                                        <option value="男">男</option>
+                                        <option value="女">女</option>
+                                    </select>
+                                    <div class="invalid-feedback">请选择性别！</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="memberAge" class="col-sm-2 col-form-label text-end">年龄：</label>
+                                <div class="col-sm-10">
+                                    <input type="number" class="form-control" id="memberAge" name="memberAge"
+                                           placeholder="请输入年龄" min="1" max="120" required>
+                                    <div class="invalid-feedback">请输入年龄（1-120岁）！</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="memberPhone" class="col-sm-2 col-form-label text-end">联系方式：</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" id="memberPhone" name="memberPhone"
+                                           placeholder="请输入11位手机号" pattern="^[1][3-9][0-9]{9}$" required>
+                                    <div class="invalid-feedback">请输入正确的11位手机号！</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="memberHeight" class="col-sm-2 col-form-label text-end">身高：</label>
+                                <div class="col-sm-10">
+                                    <input type="number" class="form-control" id="memberHeight" name="memberHeight"
+                                           placeholder="请输入身高（cm）" min="50" max="250" required>
+                                    <div class="invalid-feedback">请输入身高（50-250 cm）！</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="memberWeight" class="col-sm-2 col-form-label text-end">体重：</label>
+                                <div class="col-sm-10">
+                                    <input type="number" class="form-control" id="memberWeight" name="memberWeight"
+                                           placeholder="请输入体重（kg）" min="20" max="300" step="0.1" required>
+                                    <div class="invalid-feedback">请输入体重（20-300 kg）！</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="cardExpireDate" class="col-sm-2 col-form-label text-end">到期日期：</label>
+                                <div class="col-sm-10">
+                                    <input type="date" class="form-control" id="cardExpireDate" name="cardExpireDate" required>
+                                    <div class="form-text">默认为一年有效期，可根据需要进行调整</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label for="cardClass" class="col-sm-2 col-form-label text-end">购买课时：</label>
+                                <div class="col-sm-10">
+                                    <input type="number" class="form-control" id="cardClass" name="cardClass"
+                                           placeholder="请输入购买课时数量" min="1" required>
+                                    <div class="invalid-feedback">请输入购买课时数量！</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-center mt-4">
+                                <button type="submit" class="btn btn-success me-2">添加</button>
+                                <a th:href="@{/member/selMember}" class="btn btn-secondary">取消</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+<script type="text/javascript">
+    function beforeSubmit(form) {
+        // 重置表单验证状态
+        form.classList.add('was-validated');
+
+        // 检查输入是否为空或不符合要求
+        if (!form.memberName.value) {
+            return false;
+        }
+        if (!form.memberGender.value) {
+            return false;
+        }
+        if (!form.memberAge.value || form.memberAge.value < 1 || form.memberAge.value > 120) {
+            return false;
+        }
+        const phonePattern = /^[1][3-9][0-9]{9}$/;
+        if (!phonePattern.test(form.memberPhone.value)) {
+            return false;
+        }
+        if (!form.memberHeight.value || form.memberHeight.value < 50 || form.memberHeight.value > 250) {
+            return false;
+        }
+        if (!form.memberWeight.value || form.memberWeight.value < 20 || form.memberWeight.value > 300) {
+            return false;
+        }
+        if (!form.cardClass.value || form.cardClass.value < 1) {
+            return false;
+        }
+        return true;
+    }
+    
+    // 页面加载完成后设置日期字段的初始值
+    document.addEventListener('DOMContentLoaded', function() {
+        // 获取到期日期字段
+        const cardExpireDateElement = document.getElementById('cardExpireDate');
+        if (cardExpireDateElement) {
+            // 设置为一年后
+            const oneYearLater = new Date();
+            oneYearLater.setFullYear(oneYearLater.getFullYear() + 1);
+            const formattedDate = oneYearLater.toISOString().substring(0, 10);
+            cardExpireDateElement.value = formattedDate;
+        }
+    });
+</script>
+</body>
+</html>

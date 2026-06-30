@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="userCommon::common-header"></head>
+
+<body class="sb-nav-fixed">
+    <nav th:replace="userCommon::common-navbar"></nav>
+    <div id="layoutSidenav">
+        <div th:replace="userCommon::common-sidenav"></div>
+        <div th:if="${successMessage}"
+            class="alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3"
+            role="alert" style="z-index: 1000;">
+            <span th:text="${successMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <div th:if="${errorMessage}"
+            class="alert alert-danger alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3"
+            role="alert" style="z-index: 1000;">
+            <span th:text="${errorMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4" th:text="${member?.memberName ?: '用户'} + '的主页'"></h1>
+
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active">主页</li>
+                    </ol>
+
+                    <!-- 通知中心 -->
+                    <div class="card mb-4 fade-in">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-bell me-1"></i>
+                                通知中心
+                            </div>
+                            <div>
+                                <button id="markAllAsReadBtn" class="btn btn-sm btn-outline-success me-2">
+                                    <i class="fas fa-check-double"></i> 全部标记为已读
+                                </button>
+                                <button id="refreshNotifications" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-sync-alt"></i> 刷新通知
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="p-3">
+                                <div id="notificationsContainer">
+                                    <!-- 这里将显示通知 -->
+                                    <div class="d-flex justify-content-center p-4">
+                                        <div class="text-center">
+                                            <div class="spinner-border text-primary mb-2" role="status">
+                                                <span class="visually-hidden">正在加载...</span>
+                                            </div>
+                                            <div class="text-muted">正在加载通知...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-primary text-white mb-4 info-card">
+                                <div class="card-body">
+                                    <h5 class="card-title font-weight-bold">个人信息</h5>
+                                    <p class="card-text">查看和编辑您的个人资料</p>
+                                    <i class="fas fa-user card-icon"></i>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" th:href="@{/user/toUserInfo}">查看详情</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-success text-white mb-4 info-card">
+                                <div class="card-body">
+                                    <h5 class="card-title font-weight-bold">报名选课</h5>
+                                    <p class="card-text">选择并报名您感兴趣的课程</p>
+                                    <i class="fas fa-clipboard-list card-icon"></i>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" th:href="@{/user/toApplyClass}">查看详情</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-info text-white mb-4 info-card">
+                                <div class="card-body">
+                                    <h5 class="card-title font-weight-bold">我的课程</h5>
+                                    <p class="card-text">查看您已报名的课程安排</p>
+                                    <i class="fas fa-calendar-alt card-icon"></i>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" th:href="@{/user/toUserClass}">查看详情</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-warning text-white mb-4 info-card">
+                                <div class="card-body">
+                                    <h5 class="card-title font-weight-bold">剩余课时</h5>
+                                    <h3 class="display-4 font-weight-bold mb-0"
+                                        th:text="${member?.cardNextClass != null ? member.cardNextClass : '0'}"></h3>
+                                    <p class="card-text mt-2">可用课时数量</p>
+                                    <i class="fas fa-clock card-icon"></i>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" th:href="@{/user/toUserInfo}">查看详情</a>
+                                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4 fade-in">
+                        <div class="card-header">
+                            <i class="fas fa-star me-1"></i>
+                            欢迎信息
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="p-4"
+                                style="background: linear-gradient(to right, rgba(78, 115, 223, 0.1), rgba(78, 115, 223, 0)); border-radius: 0.5rem; position: relative; overflow: hidden;">
+                                <div class="position-absolute"
+                                    style="top: -10px; right: -10px; opacity: 0.05; transform: rotate(15deg);">
+                                    <i class="fas fa-dumbbell" style="font-size: 8rem;"></i>
+                                </div>
+                                <h3 class="mb-3 font-weight-bold text-primary">欢迎回来，<span
+                                        th:text="${member?.memberName ?: '用户'}">用户</span>！</h3>
+                                <p class="mb-4">这里是帅丰搏击俱乐部管理系统，您可以查看个人信息、报名课程或查看已选课程。我们致力于为您提供最优质的训练体验。</p>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="me-3 bg-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                style="width: 36px; height: 36px;">
+                                                <i class="fas fa-calendar-check text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0">定制训练计划</h6>
+                                                <small class="text-muted">由专业教练一对一指导</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="me-3 bg-success rounded-circle d-flex align-items-center justify-content-center"
+                                                style="width: 36px; height: 36px;">
+                                                <i class="fas fa-heartbeat text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0">训练进度跟踪</h6>
+                                                <small class="text-muted">监测您的训练进度</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-3">
+                                        <div class="d-flex align-items-center">
+                                            <a th:href="@{/user/toUserInfo}" class="btn btn-primary me-2"><i
+                                                    class="fas fa-user me-1"></i> 前往个人信息</a>
+                                            <a th:href="@{/user/toApplyClass}" class="btn btn-outline-primary"><i
+                                                    class="fas fa-clipboard-list me-1"></i> 报名新课程</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer th:replace="userCommon::common-footer"></footer>
+        </div>
+    </div>
+
+    <!-- 通知详情模态框 -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title" id="notificationModalLabel">
+                        <i class="fas fa-bell text-primary me-2"></i>通知详情
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <div class="p-1">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="flex-grow-1">
+                                <h4 id="notificationTitle" class="mb-0 text-primary fw-bold"></h4>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            <i class="fas fa-calendar-alt me-1"></i>
+                            <small id="notificationDate"></small>
+                        </p>
+                        <div class="card bg-light border-0">
+                            <div class="card-body">
+                                <div id="notificationContent" class="mb-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-outline-danger me-auto" id="deleteNotificationBtn">
+                        <i class="fas fa-trash-alt"></i> 删除通知
+                    </button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>关闭
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:include="userCommon::common-scripts"></div>
+
+    <script>
+        $(document).ready(function () {
+            console.log('页面加载完成，准备获取通知');
+
+            // 加载通知
+            loadNotifications();
+
+            // 点击刷新按钮时重新加载通知
+            $('#refreshNotifications').click(function () {
+                console.log('点击刷新按钮');
+                $('#notificationsContainer').html('<div class="alert alert-info"><i class="fas fa-spinner fa-spin me-1"></i>正在刷新通知...</div>');
+                loadNotifications();
+            });
+
+            // 点击全部标记为已读按钮
+            $('#markAllAsReadBtn').click(function () {
+                console.log('点击全部标记为已读按钮');
+                var $btn = $(this);
+                var originalHtml = $btn.html();
+
+                // 显示加载状态
+                $btn.html('<i class="fas fa-spinner fa-spin me-1"></i> 处理中...').prop('disabled', true);
+
+                $.ajax({
+                    url: '/user/notification/markAllAsRead',
+                    type: 'POST',
+                    dataType: 'json',
+                    success: function (response) {
+                        console.log('标记全部已读响应:', response);
+                        if (response && response.success) {
+                            // 移除所有未读标记
+                            $('.notification-item').find('.badge.bg-danger').remove();
+                            // 刷新通知
+                            loadNotifications();
+                            // 显示成功消息
+                            alert('所有通知已标记为已读');
+                        } else {
+                            alert('操作失败: ' + (response.message || '未知错误'));
+                        }
+                    },
+                    error: function () {
+                        alert('操作失败，请重试');
+                    },
+                    complete: function () {
+                        // 恢复按钮状态
+                        $btn.html(originalHtml).prop('disabled', false);
+                    }
+                });
+            });
+
+            // 点击删除通知按钮
+            $('#deleteNotificationBtn').click(function () {
+                console.log('点击删除通知按钮');
+                var notificationId = $(this).data('id');
+
+                if (!notificationId) {
+                    alert('无法删除通知：通知ID不存在');
+                    return;
+                }
+
+                if (confirm('确定要删除此通知吗？此操作不可撤销。')) {
+                    var $btn = $(this);
+                    var originalHtml = $btn.html();
+
+                    // 显示加载状态
+                    $btn.html('<i class="fas fa-spinner fa-spin me-1"></i> 删除中...').prop('disabled', true);
+
+                    $.ajax({
+                        url: '/user/notification/delete',
+                        type: 'POST',
+                        data: { id: notificationId },
+                        dataType: 'json',
+                        success: function (response) {
+                            console.log('删除通知响应:', response);
+                            if (response && response.success) {
+                                // 关闭模态框
+                                $('#notificationModal').modal('hide');
+                                // 刷新通知列表
+                                loadNotifications();
+                                // 显示成功消息
+                                alert('通知已成功删除');
+                            } else {
+                                alert('删除失败: ' + (response.message || '未知错误'));
+                            }
+                        },
+                        error: function () {
+                            alert('删除失败，请重试');
+                        },
+                        complete: function () {
+                            // 恢复按钮状态
+                            $btn.html(originalHtml).prop('disabled', false);
+                        }
+                    });
+                }
+            });
+
+            // 每3分钟自动刷新一次通知
+            setInterval(loadNotifications, 3 * 60 * 1000);
+        });
+
+        function loadNotifications() {
+            console.log('开始加载通知...');
+            $('#notificationsContainer').html('<div class="d-flex justify-content-center p-4"><div class="text-center"><div class="spinner-border text-primary mb-2" role="status"><span class="visually-hidden">正在加载...</span></div><div class="text-muted">正在加载通知...</div></div></div>');
+
+            $.ajax({
+                url: '/user/notifications',
+                type: 'GET',
+                dataType: 'json',
+                cache: false, // 禁用缓存
+                timeout: 10000, // 10秒超时
+                success: function (response) {
+                    console.log('通知加载响应:', response);
+                    if (response && response.success && response.notifications) {
+                        console.log('成功获取通知，数量:', response.notifications.length);
+                        updateNotificationsUI(response.notifications);
+                    } else {
+                        console.log('没有通知或加载失败:', response);
+                        var message = response && response.message ? response.message : '无法获取通知';
+                        $('#notificationsContainer').html('<div class="alert alert-info"><i class="fas fa-info-circle me-1"></i>' + message + '</div>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('加载通知失败:', status, error);
+                    console.error('XHR状态:', xhr.status, xhr.statusText);
+                    $('#notificationsContainer').html(
+                        '<div class="alert alert-danger">' +
+                        '<i class="fas fa-exclamation-circle me-1"></i>加载通知失败，请点击刷新按钮重试' +
+                        '<div class="mt-2"><small>错误: ' + status + ' - ' + (xhr.statusText || error) + '</small></div>' +
+                        '</div>'
+                    );
+                }
+            });
+        }
+
+        function updateNotificationsUI(notifications) {
+            var $container = $('#notificationsContainer');
+            $container.empty();
+
+            if (!notifications || notifications.length === 0) {
+                console.log('没有通知可显示');
+                $container.html(
+                    '<div class="text-center py-5">' +
+                    '<i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>' +
+                    '<h5 class="mb-0 text-muted">暂无通知</h5>' +
+                    '<p class="text-muted">目前没有任何通知</p>' +
+                    '</div>'
+                );
+                return;
+            }
+
+            console.log('显示', notifications.length, '条通知');
+
+            // 添加通知计数徽章
+            var notificationCount = notifications.length;
+            var unreadCount = notifications.filter(function (n) { return n.read === false; }).length;
+
+            var headerHtml = '<div class="d-flex justify-content-between align-items-center mb-3">' +
+                '<div class="d-flex align-items-center">' +
+                '<h6 class="mb-0">您有 ' + notificationCount + ' 条通知</h6>';
+
+            if (unreadCount > 0) {
+                headerHtml += '<span class="badge bg-danger ms-2 px-2 py-1">' + unreadCount + ' 条未读</span>';
+            }
+
+            headerHtml += '</div></div>';
+
+            $container.append(headerHtml);
+
+            // 创建通知列表
+            var $notificationList = $('<div></div>');
+
+            notifications.forEach(function (notification, index) {
+                console.log('处理通知', index, ':', notification.title);
+
+                var bgClass = '';
+                var icon = 'info-circle';
+                var borderColor = 'primary';
+                var isUnread = notification.read === false;
+
+                if (notification.type === 'expiration') {
+                    icon = 'calendar-alt';
+                    borderColor = 'warning';
+                }
+
+                // 确保消息文本安全
+                var safeMessage = notification.message || '';
+                safeMessage = safeMessage.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+                var html = '<div class="notification-item ' + (isUnread ? 'unread' : '') + ' mb-3" ' +
+                    'data-bs-toggle="modal" data-bs-target="#notificationModal" ' +
+                    'data-id="' + (notification.id || '') + '" ' +
+                    'data-title="' + (notification.title || '通知') + '" ' +
+                    'data-date="' + (notification.date || '') + '" ' +
+                    'data-message="' + safeMessage.replace(/\n/g, '<br>') + '">' +
+
+                    '<div class="d-flex">' +
+
+                    '<div class="flex-shrink-0">' +
+                    '<div class="rounded-circle d-flex align-items-center justify-content-center bg-' + borderColor + ' bg-opacity-10" style="width: 48px; height: 48px;">' +
+                    '<i class="fas fa-' + icon + ' text-' + borderColor + ' fa-lg"></i>' +
+                    '</div>' +
+                    '</div>' +
+
+                    '<div class="ms-3 flex-grow-1">' +
+                    '<div class="d-flex justify-content-between align-items-center">' +
+                    '<h6 class="mb-0 fw-bold">' + (notification.title || '通知') +
+                    (isUnread ? ' <span class="badge bg-danger rounded-pill ms-2">新</span>' : '') + '</h6>' +
+                    '<small class="text-muted">' + (notification.date || '') + '</small>' +
+                    '</div>' +
+
+                    '<p class="mb-0 mt-1 text-dark">' + (safeMessage.split('\n')[0] || '').substring(0, 100) +
+                    ((safeMessage.split('\n')[0] || '').length > 100 ? '...' : '') + '</p>' +
+
+                    '<div class="text-end mt-2">' +
+                    '<small class="text-primary">点击查看详情</small>' +
+                    '</div>' +
+
+                    '</div>' +
+                    '</div>' +
+                    '</div>';
+
+                $notificationList.append(html);
+            });
+
+            $container.append($notificationList);
+
+            // 通知点击事件
+            $('.notification-item').click(function () {
+                var id = $(this).data('id');
+                var title = $(this).data('title');
+                var date = $(this).data('date');
+                var message = $(this).data('message');
+
+                console.log('查看通知详情:', title);
+
+                $('#notificationTitle').text(title);
+                $('#notificationDate').text(date);
+                $('#notificationContent').html(message);
+
+                // 设置删除按钮的通知ID
+                $('#deleteNotificationBtn').data('id', id);
+
+                // 标记通知为已读
+                $(this).find('.badge.bg-danger').remove();
+
+                // 发送请求标记为已读
+                if (id) {
+                    $.ajax({
+                        url: '/user/notification/markAsRead',
+                        type: 'POST',
+                        data: { id: id },
+                        dataType: 'json'
+                    });
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>

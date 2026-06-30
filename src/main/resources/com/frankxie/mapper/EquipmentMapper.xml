@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.EquipmentMapper">
+    <select id="findAll" resultType="com.frankxie.pojo.Equipment">
+        SELECT * FROM equipment
+    </select>
+    <delete id="deleteByEquipmentId">
+        DELETE FROM equipment WHERE equipment_id = #{equipmentId}
+    </delete>
+    <insert id="insertEquipment" parameterType="com.frankxie.pojo.Equipment">
+        INSERT INTO equipment (
+            equipment_name,
+            equipment_type,
+            normal_quantity,
+            maintenance_quantity,
+            scrapped_quantity,
+            equipment_location,
+            equipment_purchase_date,
+            equipment_notes,
+            equipment_message
+        )
+        VALUES (
+            #{equipmentName},
+            #{equipmentType},
+            #{normalQuantity},
+            #{maintenanceQuantity},
+            #{scrappedQuantity},
+            #{equipmentLocation},
+            #{equipmentPurchaseDate},
+            #{equipmentNotes},
+            #{equipmentMessage}
+        )
+    </insert>
+    <update id="updateEquipmentByEquipmentId" parameterType="com.frankxie.pojo.Equipment">
+        UPDATE equipment
+        SET
+            equipment_name = #{equipmentName},
+            equipment_type = #{equipmentType},
+            normal_quantity = #{normalQuantity},
+            maintenance_quantity = #{maintenanceQuantity},
+            scrapped_quantity = #{scrappedQuantity},
+            equipment_location = #{equipmentLocation},
+            equipment_purchase_date = #{equipmentPurchaseDate},
+            equipment_notes = #{equipmentNotes},
+            equipment_message = #{equipmentMessage}
+        WHERE equipment_id = #{equipmentId}
+    </update>
+    <select id="selectByEquipmentId" resultType="com.frankxie.pojo.Equipment">
+        SELECT * FROM equipment WHERE equipment_id = #{equipmentId}
+    </select>
+    <select id="selectTotalCount" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM equipment
+    </select>
+
+    <!-- 修改器材ID（主键） -->
+    <update id="updateEquipmentId">
+        UPDATE equipment
+        SET equipment_id = #{param2}
+        WHERE equipment_id = #{param1}
+    </update>
+
+</mapper>

@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="class_diagram" name="Page-1">
+    <mxGraphModel dx="1776" dy="922" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Label_Controller" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;Controller 层&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="50" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Label_Service" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;Service 业务层&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Label_Entity" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;Entity 数据模型层&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="620" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="Label_Mapper" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;Mapper 持久层&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="50" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;ClassApiController&lt;/b&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;- classOrderService: ClassOrderService&lt;br&gt;- classTableService: ClassTableService&lt;br&gt;- classReviewService: ClassReviewService&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ applyClass()&lt;br&gt;+ getMemberOrders()&lt;br&gt;+ getOrderList()&lt;br&gt;+ cancelOrder()&lt;br&gt;+ updateOrderStatus()" vertex="1">
+          <mxGeometry height="240" width="270" x="50" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;ClassOrderServiceImpl&lt;/b&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;- classOrderMapper: ClassOrderMapper&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ insertClassOrder()&lt;br&gt;+ deleteByClassOrderId()&lt;br&gt;+ updateStatus()" vertex="1">
+          <mxGeometry height="120" width="270" x="50" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;div style=&quot;text-align: center;&quot;&gt;«Mapper»&lt;br&gt;&lt;b&gt;ClassOrderMapper&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;&lt;br&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ insert()&lt;br&gt;+ deleteById()&lt;br&gt;+ updateById()&lt;br&gt;+ selectById()&lt;br&gt;+ selectList()" vertex="1">
+          <mxGeometry height="170" width="140" x="50" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;div style=&quot;text-align: center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;ClassOrderService&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;&lt;br&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ insertClassOrder()&lt;br&gt;+ selectClassOrderByMemberAccount()&lt;br&gt;+ selectMemberOrderList()&lt;br&gt;+ deleteByClassOrderId()&lt;br&gt;+ updateStatus()" vertex="1">
+          <mxGeometry height="170" width="260" x="390" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;div style=&quot;text-align: center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;ClassTableService&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;&lt;br&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ selectClassById()&lt;br&gt;+ findAllClasses()" vertex="1">
+          <mxGeometry height="120" width="170" x="390" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;div style=&quot;text-align: center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;ClassReviewService&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;&lt;br&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ insertReview()&lt;br&gt;+ selectReviewByClass()" vertex="1">
+          <mxGeometry height="120" width="180" x="390" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;ClassOrder&lt;/b&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;- orderId: Long&lt;br&gt;- memberAccount: String&lt;br&gt;- classId: Long&lt;br&gt;- orderDate: Date&lt;br&gt;- status: String&lt;br&gt;- completedAt: Date&lt;br&gt;- reviewed: Integer&lt;br&gt;- className: String&lt;br&gt;- classTeacher: String&lt;br&gt;- classTime: String&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ getter / setter 方法" vertex="1">
+          <mxGeometry height="240" width="190" x="620" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;ClassTable&lt;/b&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;- classId: Long&lt;br&gt;- className: String&lt;br&gt;- teacher: String&lt;br&gt;- classTime: String&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ getter / setter 方法" vertex="1">
+          <mxGeometry height="140" width="170" x="700" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingBottom=5;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" value="&lt;b&gt;ClassReview&lt;/b&gt;&lt;hr style=&quot;margin: 4px 0;&quot;&gt;- reviewId: Long&lt;br&gt;- orderId: Long&lt;br&gt;- score: Integer&lt;br&gt;- content: String&lt;hr style=&quot;margin: 4px 0;&quot;&gt;+ getter / setter 方法" vertex="1">
+          <mxGeometry height="160" width="170" x="860" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c1_s1" edge="1" parent="1" source="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c1_s2" edge="1" parent="1" source="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c1_s3" edge="1" parent="1" source="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="270" />
+              <mxPoint x="370" y="270" />
+              <mxPoint x="370" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_c2_s1" edge="1" parent="1" source="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="390" />
+              <mxPoint x="350" y="216" />
+            </Array>
+            <mxPoint x="390" y="216" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_c2_c3" edge="1" parent="1" source="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.859;entryY=0.012;entryDx=0;entryDy=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;entryPerimeter=0;" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_c3_e1" edge="1" parent="1" source="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.002;entryY=0.725;entryDx=0;entryDy=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;entryPerimeter=0;" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_e1_e3" edge="1" parent="1" source="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;" target="e3" value="1 : 1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_e1_e2" edge="1" parent="1" source="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;fontSize=14;fontFamily=宋体;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3D%25E5%25AE%258B%25E4%25BD%2593;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="e2" value="关联查询">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="743" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

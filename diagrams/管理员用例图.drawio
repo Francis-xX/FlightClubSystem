@@ -1,0 +1,262 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="管理员用例图" name="管理员用例图">
+    <mxGraphModel dx="1888" dy="975" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="actor-admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;html=1;fontSize=16;" value="管理员" vertex="1">
+          <mxGeometry height="80" width="60" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-border" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=20;dashed=1;fillColor=none;strokeWidth=2;" value="健身房管理系统" vertex="1">
+          <mxGeometry height="920" width="1520" x="100" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="box-login" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#E3F2FD;strokeColor=#1565C0;" value="登录认证" vertex="1">
+          <mxGeometry height="60" width="220" x="220" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="box-member" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#E8F5E9;strokeColor=#2E7D32;" value="会员管理" vertex="1">
+          <mxGeometry height="60" width="220" x="520" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-member-add" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="添加会员" vertex="1">
+          <mxGeometry height="40" width="120" x="490" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-member-edit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="编辑会员" vertex="1">
+          <mxGeometry height="40" width="120" x="650" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-member-del" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="删除会员" vertex="1">
+          <mxGeometry height="40" width="120" x="490" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-member-query" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="查询会员" vertex="1">
+          <mxGeometry height="40" width="120" x="650" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="box-emp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#FFF3E0;strokeColor=#E65100;" value="员工管理" vertex="1">
+          <mxGeometry height="60" width="220" x="820" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-emp-add" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="添加员工" vertex="1">
+          <mxGeometry height="40" width="120" x="800" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-emp-edit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="编辑员工" vertex="1">
+          <mxGeometry height="40" width="120" x="950" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-emp-del" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="删除员工" vertex="1">
+          <mxGeometry height="40" width="120" x="800" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-emp-query" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="查询员工" vertex="1">
+          <mxGeometry height="40" width="120" x="950" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="box-pt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#F3E5F5;strokeColor=#6A1B9A;" value="私教预约管理" vertex="1">
+          <mxGeometry height="60" width="220" x="1120" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-pt-view" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="预约列表查看" vertex="1">
+          <mxGeometry height="40" width="130" x="1100" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-pt-approve" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="审核预约" vertex="1">
+          <mxGeometry height="40" width="130" x="1100" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-pt-cancel" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="取消预约" vertex="1">
+          <mxGeometry height="40" width="120" x="1260" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="box-class" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#E0F7FA;strokeColor=#00695C;" value="课程管理" vertex="1">
+          <mxGeometry height="60" width="220" x="220" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-class-add" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="添加课程" vertex="1">
+          <mxGeometry height="40" width="120" x="200" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-class-edit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="编辑课程" vertex="1">
+          <mxGeometry height="40" width="120" x="350" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-class-del" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="删除课程" vertex="1">
+          <mxGeometry height="40" width="120" x="200" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-class-query" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="课程列表查询" vertex="1">
+          <mxGeometry height="40" width="120" x="350" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="box-recharge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#FFEBEE;strokeColor=#C62828;" value="充值续费管理" vertex="1">
+          <mxGeometry height="60" width="220" x="520" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-recharge-record" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="充值记录查询" vertex="1">
+          <mxGeometry height="40" width="130" x="500" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-recharge-pkg" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="套餐配置" vertex="1">
+          <mxGeometry height="40" width="120" x="650" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-recharge-stats" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="充值统计" vertex="1">
+          <mxGeometry height="40" width="130" x="500" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-recharge-manual" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="手动续费" vertex="1">
+          <mxGeometry height="40" width="120" x="650" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="box-notif" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#F9FBE7;strokeColor=#F57F17;" value="通知与日志管理" vertex="1">
+          <mxGeometry height="60" width="220" x="820" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-notif-send" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="发送通知" vertex="1">
+          <mxGeometry height="40" width="120" x="800" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-oplog-view" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="操作日志查看" vertex="1">
+          <mxGeometry height="40" width="120" x="950" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-oplog-clear" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="日志清理" vertex="1">
+          <mxGeometry height="40" width="120" x="800" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="box-equip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#E8EAF6;strokeColor=#283593;" value="器材管理" vertex="1">
+          <mxGeometry height="60" width="220" x="1120" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-equip-add" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="添加器材" vertex="1">
+          <mxGeometry height="40" width="120" x="1100" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-equip-edit" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="编辑器材" vertex="1">
+          <mxGeometry height="40" width="120" x="1260" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-equip-del" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="删除器材" vertex="1">
+          <mxGeometry height="40" width="120" x="1100" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-equip-query" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="器材查询" vertex="1">
+          <mxGeometry height="40" width="120" x="1260" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="box-stats" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fillColor=#FBE9E7;strokeColor=#BF360C;" value="数据统计与报表" vertex="1">
+          <mxGeometry height="60" width="300" x="220" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-stats-dash" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="仪表盘概览" vertex="1">
+          <mxGeometry height="40" width="130" x="200" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-stats-member" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="会员统计" vertex="1">
+          <mxGeometry height="40" width="130" x="370" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-stats-finance" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="财务统计" vertex="1">
+          <mxGeometry height="40" width="130" x="200" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-stats-class" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="课程统计" vertex="1">
+          <mxGeometry height="40" width="130" x="370" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-stats-recharge" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="充值统计" vertex="1">
+          <mxGeometry height="40" width="130" x="510" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-stats-expiring" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;" value="到期提醒" vertex="1">
+          <mxGeometry height="40" width="130" x="510" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="l-login" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-member" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-member">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-emp" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-emp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-pt" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-pt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-class" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-class">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-recharge" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-recharge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-notif" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-notif">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-equip" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-equip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l-stats" edge="1" parent="1" source="actor-admin" style="endArrow=block;html=1;fontSize=14;" target="box-stats">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-madd" edge="1" parent="1" source="box-member" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-member-add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-medit" edge="1" parent="1" source="box-member" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-member-edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-msel" edge="1" parent="1" source="box-member" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-member-del">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-mdel" edge="1" parent="1" source="box-member" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-member-query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-eadd" edge="1" parent="1" source="box-emp" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-emp-add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-eedit" edge="1" parent="1" source="box-emp" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-emp-edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-edel" edge="1" parent="1" source="box-emp" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-emp-del">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-equery" edge="1" parent="1" source="box-emp" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-emp-query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-ptv" edge="1" parent="1" source="box-pt" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-pt-view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-pta" edge="1" parent="1" source="box-pt" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-pt-approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-ptc" edge="1" parent="1" source="box-pt" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-pt-cancel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-clsadd" edge="1" parent="1" source="box-class" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-class-add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-clsedit" edge="1" parent="1" source="box-class" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-class-edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-clsdel" edge="1" parent="1" source="box-class" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-class-del">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-clsquery" edge="1" parent="1" source="box-class" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-class-query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-recrd" edge="1" parent="1" source="box-recharge" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-recharge-record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-repkg" edge="1" parent="1" source="box-recharge" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-recharge-pkg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-restats" edge="1" parent="1" source="box-recharge" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-recharge-stats">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-reman" edge="1" parent="1" source="box-recharge" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-recharge-manual">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-notifs" edge="1" parent="1" source="box-notif" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-notif-send">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-oplog" edge="1" parent="1" source="box-notif" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-oplog-view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-oplogclr" edge="1" parent="1" source="box-notif" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-oplog-clear">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-eqadd" edge="1" parent="1" source="box-equip" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-equip-add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-eqedit" edge="1" parent="1" source="box-equip" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-equip-edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-eqdel" edge="1" parent="1" source="box-equip" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-equip-del">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-eqquery" edge="1" parent="1" source="box-equip" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-equip-query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-sdash" edge="1" parent="1" source="box-stats" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-stats-dash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-smember" edge="1" parent="1" source="box-stats" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-stats-member">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-sfinance" edge="1" parent="1" source="box-stats" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-stats-finance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-sclass" edge="1" parent="1" source="box-stats" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-stats-class">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-srecharge" edge="1" parent="1" source="box-stats" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-stats-recharge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-sexpiring" edge="1" parent="1" source="box-stats" style="endArrow=open;html=1;fontSize=11;dashed=1;endFill=0;" target="uc-stats-expiring">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

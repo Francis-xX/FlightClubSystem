@@ -1,0 +1,1 @@
+import{U as t}from"./index-B4bhrs2Z.js";function i(){return t({url:"/api/equipment",method:"get"})}function p(e){return t({url:"/api/equipment",method:"post",data:e})}function r(e,u){return t({url:`/api/equipment/${e}`,method:"put",data:u})}function m(e){return t({url:`/api/equipment/${e}`,method:"delete"})}export{p as a,m as d,i as g,r as u};

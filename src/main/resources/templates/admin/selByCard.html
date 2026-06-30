@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">会员卡查询</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item active">会员卡查询</li>
+                </ol>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-id-card me-1"></i>
+                        会员卡查询
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/member/toSelByCard}" method="post">
+                            <div class="mb-3">
+                                <label for="cardNumber" class="form-label">会员卡号</label>
+                                <input type="text" class="form-control" id="cardNumber" name="cardNumber" placeholder="请输入会员卡号">
+                            </div>
+                            <button type="submit" class="btn btn-primary">查询</button>
+                        </form>
+
+                        <div th:if="${queryResult}" class="mt-3">
+                            <h5>查询结果</h5>
+                            <p th:text="${queryResult}"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+</body>
+</html>

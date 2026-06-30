@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.AdminUserMapper">
+    <select id="selectById" resultType="com.frankxie.pojo.AdminUser">
+        SELECT * FROM admin_user WHERE id = #{id}
+    </select>
+
+    <select id="selectByUsername" resultType="com.frankxie.pojo.AdminUser">
+        SELECT * FROM admin_user WHERE username = #{username}
+    </select>
+
+    <update id="updateById" parameterType="com.frankxie.pojo.AdminUser">
+        UPDATE admin_user
+        SET name = #{name},
+            email = #{email},
+            phone = #{phone},
+            avatar_path = #{avatarPath}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updatePasswordByUsername">
+        UPDATE admin_user
+        SET password = #{password}
+        WHERE username = #{username}
+    </update>
+</mapper>

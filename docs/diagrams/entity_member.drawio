@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="1" name="图 会员属性图">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="820" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t" value="会员实体属性图" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="340" y="25" width="320" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="e" value="会员" style="rounded=0;html=1;fontSize=16;fontStyle=1;fillColor=#E8F3FF;strokeColor=#2F80ED;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="140" y="145" width="80" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="会员账号" style="ellipse;html=1;fontSize=12;fontStyle=4;fillColor=#FFFFFF;strokeColor=#2F80ED" vertex="1" parent="1">
+          <mxGeometry x="55" y="85" width="72" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="姓名" style="ellipse;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#2F80ED" vertex="1" parent="1">
+          <mxGeometry x="150" y="75" width="55" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="性别" style="ellipse;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#2F80ED" vertex="1" parent="1">
+          <mxGeometry x="240" y="95" width="55" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="电话" style="ellipse;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#2F80ED" vertex="1" parent="1">
+          <mxGeometry x="310" y="115" width="55" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" value="会员类型" style="ellipse;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#2F80ED" vertex="1" parent="1">
+          <mxGeometry x="50" y="215" width="72" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" value="办卡日期" style="ellipse;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#2F80ED" vertex="1" parent="1">
+          <mxGeometry x="148" y="235" width="72" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" value="到期日期" style="ellipse;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#2F80ED" vertex="1" parent="1">
+          <mxGeometry x="240" y="240" width="72" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" style="edgeStyle=elbowEdgeStyle;html=1;strokeColor=#2F80ED" edge="1" parent="1" source="e" target="a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" style="edgeStyle=elbowEdgeStyle;html=1;strokeColor=#2F80ED" edge="1" parent="1" source="e" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" style="edgeStyle=elbowEdgeStyle;html=1;strokeColor=#2F80ED" edge="1" parent="1" source="e" target="a3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" style="edgeStyle=elbowEdgeStyle;html=1;strokeColor=#2F80ED" edge="1" parent="1" source="e" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l5" style="edgeStyle=elbowEdgeStyle;html=1;strokeColor=#2F80ED" edge="1" parent="1" source="e" target="a5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l6" style="edgeStyle=elbowEdgeStyle;html=1;strokeColor=#2F80ED" edge="1" parent="1" source="e" target="a6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l7" style="edgeStyle=elbowEdgeStyle;html=1;strokeColor=#2F80ED" edge="1" parent="1" source="e" target="a7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

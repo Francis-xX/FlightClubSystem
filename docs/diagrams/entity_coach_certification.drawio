@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="10" name="图 教练资质属性图">
+    <mxGraphModel dx="1416" dy="731" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e" parent="1" style="rounded=0;html=1;fontSize=15;fontStyle=1;strokeWidth=2" value="教练资质" vertex="1">
+          <mxGeometry height="40" width="90" x="135" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="1" style="ellipse;html=1;fontSize=15;fontStyle=4;" value="资质ID" vertex="1">
+          <mxGeometry height="28" width="60" x="30" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="ellipse;html=1;fontSize=15;" value="员工账号" vertex="1">
+          <mxGeometry height="28" width="72" x="40" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="1" style="ellipse;html=1;fontSize=15;" value="资质名称" vertex="1">
+          <mxGeometry height="28" width="72" x="144" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="1" style="ellipse;html=1;fontSize=15;" value="资质类型" vertex="1">
+          <mxGeometry height="28" width="72" x="282" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" parent="1" style="ellipse;html=1;fontSize=15;" value="证书编号" vertex="1">
+          <mxGeometry height="28" width="72" x="30" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" parent="1" style="ellipse;html=1;fontSize=15;" value="颁发日期" vertex="1">
+          <mxGeometry height="28" width="72" x="112" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" parent="1" style="ellipse;html=1;fontSize=15;" value="过期日期" vertex="1">
+          <mxGeometry height="28" width="72" x="210" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" parent="1" style="ellipse;html=1;fontSize=15;" value="教练等级" vertex="1">
+          <mxGeometry height="28" width="72" x="280" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" parent="1" style="ellipse;html=1;fontSize=15;" value="审核状态" vertex="1">
+          <mxGeometry height="28" width="72" x="260" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l7" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l9" edge="1" parent="1" source="e" style="html=1;endArrow=none;endFill=0;fontSize=15;" target="a9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

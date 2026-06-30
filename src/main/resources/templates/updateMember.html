@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">编辑会员</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/member/selMember}">会员管理</a></li>
+                    <li class="breadcrumb-item active">编辑会员</li>
+                </ol>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-user-edit me-1"></i>
+                        编辑会员信息
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${member == null}">
+                            <div class="alert alert-warning text-center" role="alert">
+                                未找到会员信息，请返回会员管理页面重试。
+                            </div>
+                            <div class="text-center">
+                                <a th:href="@{/member/selMember}" class="btn btn-outline-primary">
+                                    <i class="fas fa-arrow-left me-1"></i> 返回会员管理
+                                </a>
+                            </div>
+                        </div>
+
+                        <div th:if="${member != null}">
+                            <form th:action="@{/member/updateMember}" th:object="${member}" method="post" class="row g-3"
+                                  onsubmit="return beforeSubmit(this)">
+
+                                <input type="hidden" th:field="*{memberAccount}" />
+                                <input type="hidden" th:field="*{memberPassword}" />
+                                <input type="hidden" id="expireDateHidden" th:value="${member.cardExpireDate}" />
+
+                                <div class="col-md-6">
+                                    <label for="memberAccount" class="form-label">会员账号/卡号</label>
+                                    <input type="text" class="form-control" id="memberAccount" th:field="*{memberAccount}" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberName" class="form-label">姓名</label>
+                                    <input type="text" class="form-control" id="memberName" th:field="*{memberName}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberPassword" class="form-label">密码 (不可修改)</label>
+                                    <input type="text" class="form-control" id="memberPassword" th:field="*{memberPassword}" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberGender" class="form-label">性别</label>
+                                    <select class="form-select" id="memberGender" th:field="*{memberGender}" required>
+                                        <option value="男">男</option>
+                                        <option value="女">女</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberAge" class="form-label">年龄</label>
+                                    <input type="number" class="form-control" id="memberAge" th:field="*{memberAge}" min="10" max="100" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberPhone" class="form-label">联系方式</label>
+                                    <input type="text" class="form-control" id="memberPhone" th:field="*{memberPhone}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cardTime" class="form-label">办卡时间 (不可修改)</label>
+                                    <input type="text" class="form-control" id="cardTime" th:field="*{cardTime}" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cardExpireDate" class="form-label">会员卡到期日期</label>
+                                    <input type="date" class="form-control" id="cardExpireDate" name="cardExpireDate" 
+                                           th:attr="value=${#dates.format(member.cardExpireDate, 'yyyy-MM-dd')}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberHeight" class="form-label">身高 (cm)</label>
+                                    <input type="number" class="form-control" id="memberHeight" th:field="*{memberHeight}" min="50" max="250">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberWeight" class="form-label">体重 (kg)</label>
+                                    <input type="number" class="form-control" id="memberWeight" th:field="*{memberWeight}" min="20" max="200">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cardClass" class="form-label">购买课时</label>
+                                    <input type="number" class="form-control" id="cardClass" th:field="*{cardClass}" min="0" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cardNextClass" class="form-label">剩余课时</label>
+                                    <input type="number" class="form-control" id="cardNextClass" th:field="*{cardNextClass}" min="0" required>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-check me-1"></i> 确认修改
+                                    </button>
+                                    <a th:href="@{/member/selMember}" class="btn btn-outline-secondary ms-2">
+                                        <i class="fas fa-arrow-left me-1"></i> 取消
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+<script type="text/javascript">
+    function beforeSubmit(form) {
+        const phoneRegex = /^[1][3,4,5,7,8,9][0-9]{9}$/;
+        const phone = form.memberPhone.value;
+        const age = form.memberAge.value;
+        const cardClass = parseInt(form.cardClass.value);
+        const cardNextClass = parseInt(form.cardNextClass.value);
+
+        if (!phoneRegex.test(phone)) {
+            alert("手机号码格式错误！请输入正确的11位手机号码。");
+            return false;
+        }
+        if (age < 10 || age > 100) {
+            alert("年龄必须在10到100之间！");
+            return false;
+        }
+        if (cardNextClass > cardClass) {
+            alert("剩余课时不能大于购买课时！");
+            return false;
+        }
+        return true;
+    }
+    
+    // 页面加载完成后设置日期字段的初始值
+    document.addEventListener('DOMContentLoaded', function() {
+        // 获取会员到期日期（如果有）
+        const cardExpireDateElement = document.getElementById('cardExpireDate');
+        if (cardExpireDateElement) {
+            // 尝试从模型中获取日期
+            try {
+                // 通过隐藏字段获取日期值
+                const expireDateStr = document.getElementById('expireDateHidden').value;
+                if (expireDateStr && expireDateStr.trim() !== '') {
+                    // 格式化日期为 yyyy-MM-dd
+                    const expireDate = new Date(expireDateStr);
+                    if (!isNaN(expireDate.getTime())) {
+                        const year = expireDate.getFullYear();
+                        const month = String(expireDate.getMonth() + 1).padStart(2, '0');
+                        const day = String(expireDate.getDate()).padStart(2, '0');
+                        cardExpireDateElement.value = `${year}-${month}-${day}`;
+                    } else {
+                        // 如果日期无效，设置为一年后
+                        setDefaultExpireDate();
+                    }
+                } else {
+                    // 如果没有日期，设置为一年后
+                    setDefaultExpireDate();
+                }
+            } catch (e) {
+                console.error("Error setting date field value", e);
+                // 如果出错，设置为一年后
+                setDefaultExpireDate();
+            }
+        }
+        
+        // 设置默认到期日期（一年后）
+        function setDefaultExpireDate() {
+            const oneYearLater = new Date();
+            oneYearLater.setFullYear(oneYearLater.getFullYear() + 1);
+            const year = oneYearLater.getFullYear();
+            const month = String(oneYearLater.getMonth() + 1).padStart(2, '0');
+            const day = String(oneYearLater.getDate()).padStart(2, '0');
+            cardExpireDateElement.value = `${year}-${month}-${day}`;
+        }
+    });
+</script>
+</body>
+</html>

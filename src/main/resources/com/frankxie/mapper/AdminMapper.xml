@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.AdminMapper">
+    <resultMap id="BaseResultMap" type="com.frankxie.pojo.Admin">
+        <id property="adminAccount" column="admin_account"/>
+        <result property="adminPassword" column="admin_password"/>
+        <result property="adminName" column="admin_name"/>
+        <result property="adminGender" column="admin_gender"/>
+        <result property="adminAge" column="admin_age"/>
+        <result property="adminPhone" column="admin_phone"/>
+        <result property="loginFails" column="login_fails"/>
+        <result property="isLocked" column="is_locked"/>
+        <result property="lockTime" column="lock_time"/>
+    </resultMap>
+    
+    <select id="selectByAccountAndPassword" resultMap="BaseResultMap">
+        SELECT * FROM admin WHERE admin_account = #{adminAccount} AND admin_password = #{adminPassword}
+    </select>
+
+    <select id="selectByAccount" resultMap="BaseResultMap">
+        SELECT * FROM admin WHERE admin_account = #{adminAccount}
+    </select>
+    
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM admin
+    </select>
+    
+    <insert id="insertAdmin" parameterType="com.frankxie.pojo.Admin">
+        INSERT INTO admin (admin_account, admin_password, login_fails, is_locked, lock_time)
+        VALUES (#{adminAccount}, #{adminPassword}, 0, 0, NULL)
+    </insert>
+    
+    <update id="updateAdmin" parameterType="com.frankxie.pojo.Admin">
+        UPDATE admin
+        <set>
+            <if test="adminPassword != null">admin_password = #{adminPassword},</if>
+            <if test="adminName != null">admin_name = #{adminName},</if>
+            <if test="adminGender != null">admin_gender = #{adminGender},</if>
+            <if test="adminAge != null">admin_age = #{adminAge},</if>
+            <if test="adminPhone != null">admin_phone = #{adminPhone},</if>
+        </set>
+        WHERE admin_account = #{adminAccount}
+    </update>
+    
+    <delete id="deleteByAccount">
+        DELETE FROM admin WHERE admin_account = #{adminAccount}
+    </delete>
+    
+    <update id="incrementLoginFails">
+        UPDATE admin
+        SET login_fails = login_fails + 1
+        WHERE admin_account = #{adminAccount}
+    </update>
+    
+    <update id="resetLoginFails">
+        UPDATE admin
+        SET login_fails = 0
+        WHERE admin_account = #{adminAccount}
+    </update>
+    
+    <update id="lockAccount">
+        UPDATE admin
+        SET is_locked = 1, lock_time = NOW()
+        WHERE admin_account = #{adminAccount}
+    </update>
+    
+    <update id="unlockAccount">
+        UPDATE admin
+        SET is_locked = 0, login_fails = 0, lock_time = NULL
+        WHERE admin_account = #{adminAccount}
+    </update>
+</mapper>
+

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{adminCommon::common-header}"></head>
+
+<body class="sb-nav-fixed">
+    <nav th:replace="~{adminCommon::common-navbar}"></nav>
+    <div id="layoutSidenav">
+        <div th:replace="~{adminCommon::common-sidenav}"></div>
+
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">管理员主页</h1>
+
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active">主页</li>
+                    </ol>
+
+                    <div th:if="${welcomeMessage}" class="alert alert-info alert-dismissible fade show mb-4"
+                        role="alert">
+                        <span th:text="${welcomeMessage}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-primary text-white h-100">
+                                <div class="card-body">
+                                    <div class="card-body-icon"><i class="fas fa-users"></i></div>
+                                    <div class="mr-5"><span th:text="${humanTotal} ?: 0">0</span> 人 俱乐部总人数</div>
+                                </div>
+                                <a class="card-footer text-white clearfix small z-1" th:href="@{/member/selMember}">
+                                    <span class="float-start">查看详情</span>
+                                    <span class="float-end"><i class="fas fa-angle-right"></i></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-warning text-white h-100">
+                                <div class="card-body">
+                                    <div class="card-body-icon"><i class="fas fa-user-tie"></i></div>
+                                    <div class="mr-5"><span th:text="${employeeTotal} ?: 0">0</span> 人 员工人数</div>
+                                </div>
+                                <a class="card-footer text-white clearfix small z-1" th:href="@{/employee/selEmployee}">
+                                    <span class="float-start">查看详情</span>
+                                    <span class="float-end"><i class="fas fa-angle-right"></i></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-success text-white h-100">
+                                <div class="card-body">
+                                    <div class="card-body-icon"><i class="fas fa-user-check"></i></div>
+                                    <div class="mr-5"><span th:text="${memberTotal} ?: 0">0</span> 人 会员人数</div>
+                                </div>
+                                <a class="card-footer text-white clearfix small z-1" th:href="@{/member/selMember}">
+                                    <span class="float-start">查看详情</span>
+                                    <span class="float-end"><i class="fas fa-angle-right"></i></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card bg-danger text-white h-100">
+                                <div class="card-body">
+                                    <div class="card-body-icon"><i class="fas fa-dumbbell"></i></div>
+                                    <div class="mr-5"><span th:text="${equipmentTotal} ?: 0">0</span> 件 器材数</div>
+                                </div>
+                                <a class="card-footer text-white clearfix small z-1"
+                                    th:href="@{/equipment/selEquipment}">
+                                    <span class="float-start">查看详情</span>
+                                    <span class="float-end"><i class="fas fa-angle-right"></i></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="card mb-4">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-chart-area me-1"></i>
+                                        会员增长趋势
+                                    </div>
+                                    <button id="refreshAreaChart" class="btn btn-sm btn-outline-secondary" title="刷新数据">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="myAreaChart" width="100%" height="40"></canvas>
+                                </div>
+                                <div class="card-footer small text-muted">数据更新于 <span
+                                        th:text="${lastUpdateTime} ?: '暂无数据'"></span></div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="card mb-4">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-chart-bar me-1"></i>
+                                        课程参与统计
+                                    </div>
+                                    <button id="refreshBarChart" class="btn btn-sm btn-outline-secondary" title="刷新数据">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="myBarChart" width="100%" height="40"></canvas>
+                                </div>
+                                <div class="card-footer small text-muted">数据更新于 <span
+                                        th:text="${lastUpdateTime} ?: '暂无数据'"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+            <footer th:replace="~{adminCommon::common-footer}"></footer>
+        </div>
+    </div>
+
+    <div th:replace="~{adminCommon::common-scripts}"></div>
+    <!-- 图表刷新按钮处理脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 会员增长趋势图表刷新按钮
+            const refreshAreaChartBtn = document.getElementById('refreshAreaChart');
+            if (refreshAreaChartBtn) {
+                refreshAreaChartBtn.addEventListener('click', function () {
+                    // 添加旋转动画
+                    const icon = this.querySelector('i');
+                    icon.classList.add('fa-spin');
+
+                    // 调用外部JS文件中的刷新函数
+                    if (typeof fetchAndUpdateChartData === 'function') {
+                        fetchAndUpdateChartData();
+
+                        // 1秒后停止旋转动画
+                        setTimeout(function () {
+                            icon.classList.remove('fa-spin');
+                        }, 1000);
+                    }
+                });
+            }
+
+            // 课程参与统计图表刷新按钮
+            const refreshBarChartBtn = document.getElementById('refreshBarChart');
+            if (refreshBarChartBtn) {
+                refreshBarChartBtn.addEventListener('click', function () {
+                    // 添加旋转动画
+                    const icon = this.querySelector('i');
+                    icon.classList.add('fa-spin');
+
+                    // 调用外部JS文件中的刷新函数
+                    if (typeof fetchAndUpdateBarChartData === 'function') {
+                        fetchAndUpdateBarChartData();
+
+                        // 1秒后停止旋转动画
+                        setTimeout(function () {
+                            icon.classList.remove('fa-spin');
+                        }, 1000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

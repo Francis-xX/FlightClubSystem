@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.SettingsMapper">
+    <select id="selectById" resultType="com.frankxie.pojo.Settings">
+        SELECT * FROM settings WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.frankxie.pojo.Settings">
+        INSERT INTO settings (id, gym_name, contact_email, contact_phone, default_membership_days, allow_self_register, max_login_attempts, enable_logging)
+        VALUES (#{id}, #{gymName}, #{contactEmail}, #{contactPhone}, #{defaultMembershipDays}, #{allowSelfRegister}, #{maxLoginAttempts}, #{enableLogging})
+    </insert>
+
+    <update id="updateById" parameterType="com.frankxie.pojo.Settings">
+        UPDATE settings
+        SET gym_name = #{gymName},
+            contact_email = #{contactEmail},
+            contact_phone = #{contactPhone},
+            default_membership_days = #{defaultMembershipDays},
+            allow_self_register = #{allowSelfRegister},
+            max_login_attempts = #{maxLoginAttempts},
+            enable_logging = #{enableLogging}
+        WHERE id = #{id}
+    </update>
+</mapper>

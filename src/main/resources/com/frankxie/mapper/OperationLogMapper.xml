@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.OperationLogMapper">
+
+    <resultMap id="OperationLogResultMap" type="com.frankxie.pojo.OperationLog">
+        <id     property="id"           column="id"/>
+        <result property="operator"     column="operator"/>
+        <result property="operatorType" column="operator_type"/>
+        <result property="module"       column="module"/>
+        <result property="action"       column="action"/>
+        <result property="target"       column="target"/>
+        <result property="detail"       column="detail"/>
+        <result property="ipAddress"    column="ip_address"/>
+        <result property="result"       column="result"/>
+        <result property="createTime"   column="create_time"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.frankxie.pojo.OperationLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO operation_log
+            (operator, operator_type, module, action, target, detail, ip_address, result, create_time)
+        VALUES
+            (#{operator}, #{operatorType}, #{module}, #{action}, #{target}, #{detail}, #{ipAddress}, #{result}, NOW())
+    </insert>
+
+    <select id="findAll" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log ORDER BY create_time DESC
+    </select>
+
+    <select id="findPage" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log ORDER BY create_time DESC LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM operation_log
+    </select>
+
+    <sql id="filterWhere">
+        <where>
+            <if test="operator != null and operator != ''">
+                AND operator LIKE CONCAT('%', #{operator}, '%')
+            </if>
+            <if test="module != null and module != ''">
+                AND module = #{module}
+            </if>
+            <if test="result != null and result != ''">
+                AND result = #{result}
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND create_time &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND create_time &lt;= CONCAT(#{endDate}, ' 23:59:59')
+            </if>
+        </where>
+    </sql>
+
+    <select id="findByFilter" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log
+        <include refid="filterWhere"/>
+        ORDER BY create_time DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countByFilter" resultType="int">
+        SELECT COUNT(*) FROM operation_log
+        <include refid="filterWhere"/>
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM operation_log WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        DELETE FROM operation_log
+    </delete>
+
+</mapper>

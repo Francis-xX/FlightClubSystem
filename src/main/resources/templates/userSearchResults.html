@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="userCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="userCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="userCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">搜索结果</h1>
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toUserMain}">主页</a></li>
+                    <li class="breadcrumb-item active">搜索结果</li>
+                </ol>
+
+                <!-- 提示消息 -->
+                <div id="alertContainer">
+                    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-1"></i>
+                        <span th:text="${errorMessage}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <!-- 搜索结果统计 -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <i class="fas fa-search me-1"></i>
+                        搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${searchQuery}">
+                            <h5>关键词: <span class="badge bg-secondary" th:text="${searchQuery}"></span></h5>
+                            <p>共找到 <strong th:text="${totalResults}">0</strong> 条结果</p>
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-success text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><i class="fas fa-user-tie me-2"></i>教练</h5>
+                                            <p class="card-text display-6" th:text="${resultCounts.employees}">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-info text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><i class="fas fa-calendar-alt me-2"></i>课程</h5>
+                                            <p class="card-text display-6" th:text="${resultCounts.classes}">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div th:unless="${searchQuery}" class="alert alert-info">
+                            <i class="fas fa-info-circle me-1"></i>
+                            请在顶部搜索框输入关键词进行搜索
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教练搜索结果 -->
+                <div class="card mb-4" th:if="${employees != null && employees.size() > 0}">
+                    <div class="card-header">
+                        <i class="fas fa-user-tie me-1"></i>
+                        教练搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="employeeResultTable" width="100%" cellspacing="0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>职位</th>
+                                    <th>简介</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="emp : ${employees}">
+                                    <td th:text="${emp.employeeName}"></td>
+                                    <td>
+                                        <span th:if="${emp.employeeGender == '男'}" class="text-primary">
+                                            <i class="fas fa-mars me-1"></i>
+                                            <span th:text="${emp.employeeGender}"></span>
+                                        </span>
+                                        <span th:if="${emp.employeeGender == '女'}" class="text-danger">
+                                            <i class="fas fa-venus me-1"></i>
+                                            <span th:text="${emp.employeeGender}"></span>
+                                        </span>
+                                        <span th:if="${emp.employeeGender != '男' and emp.employeeGender != '女'}" th:text="${emp.employeeGender}">-</span>
+                                    </td>
+                                    <td th:text="${emp.staff}"></td>
+                                    <td th:text="${emp.employeeMessage ?: '-'}"></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 课程搜索结果 -->
+                <div class="card mb-4" th:if="${classes != null && classes.size() > 0}">
+                    <div class="card-header">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        课程搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="classResultTable" width="100%" cellspacing="0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>课程名称</th>
+                                    <th>开课日期</th>
+                                    <th>课程时长</th>
+                                    <th>教练</th>
+                                    <th>操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="cls : ${classes}">
+                                    <td th:text="${cls.className}"></td>
+                                    <td th:text="${cls.classBegin}"></td>
+                                    <td th:text="${cls.classTime}"></td>
+                                    <td th:text="${cls.coach}"></td>
+                                    <td>
+                                        <a th:href="@{/user/toApplyClass}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-sign-in-alt"></i> 报名
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 无搜索结果 -->
+                <div th:if="${totalResults != null && totalResults == 0}" class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-1"></i>
+                    没有找到与 "<span th:text="${searchQuery}"></span>" 相关的结果
+                </div>
+            </div>
+        </main>
+        <footer th:replace="userCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="userCommon::common-scripts"></div>
+
+<script>
+    $(document).ready(function() {
+        // 初始化搜索结果表格
+        if ($.fn.DataTable) {
+            if ($('#employeeResultTable').length > 0) {
+                $('#employeeResultTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Chinese.json'
+                    },
+                    responsive: true,
+                    pageLength: 5
+                });
+            }
+            
+            if ($('#classResultTable').length > 0) {
+                $('#classResultTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Chinese.json'
+                    },
+                    responsive: true,
+                    pageLength: 5
+                });
+            }
+        }
+    });
+</script>
+
+</body>
+</html> 

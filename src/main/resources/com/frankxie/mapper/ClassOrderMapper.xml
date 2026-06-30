@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.ClassOrderMapper">
+
+    <resultMap id="ClassOrderResultMap" type="com.frankxie.pojo.ClassOrder">
+        <id property="orderId" column="order_id"/>
+        <result property="memberAccount" column="member_account"/>
+        <result property="classId" column="class_id"/>
+        <result property="orderDate" column="order_date"/>
+        <result property="status" column="status"/>
+        <result property="completedAt" column="completed_at"/>
+        <result property="reviewed" column="reviewed"/>
+        <result property="className" column="class_name"/>
+        <result property="classTeacher" column="class_teacher"/>
+        <result property="classTime" column="class_time"/>
+        <result property="coach" column="coach"/>
+        <result property="memberName" column="member_name"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="ClassOrderResultMap">
+        SELECT 
+            co.order_id,
+            co.member_account,
+            co.class_id,
+            co.order_date,
+            co.status,
+            co.completed_at,
+            EXISTS(SELECT 1 FROM class_review cr WHERE cr.order_id = co.order_id) AS reviewed,
+            ct.class_name,
+            ct.class_teacher,
+            ct.class_time,
+            ct.coach
+        FROM class_order co
+        LEFT JOIN class_table ct ON co.class_id = ct.class_id
+    </select>
+
+    <insert id="insertClassOrder" parameterType="com.frankxie.pojo.ClassOrder" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO class_order (member_account, class_id, order_date)
+        VALUES (#{memberAccount}, #{classId}, NOW())
+    </insert>
+
+    <select id="selectClassOrderByMemberAccount" resultMap="ClassOrderResultMap">
+        SELECT 
+            co.order_id,
+            co.member_account,
+            co.class_id,
+            co.order_date,
+            co.status,
+            co.completed_at,
+            FALSE AS reviewed,
+            ct.class_name,
+            ct.class_teacher,
+            ct.class_time,
+            ct.coach
+        FROM class_order co
+        LEFT JOIN class_table ct ON co.class_id = ct.class_id
+        WHERE co.member_account = #{memberAccount}
+    </select>
+
+    <select id="selectClassOrdersWithReviewByMemberAccount" resultMap="ClassOrderResultMap">
+        SELECT 
+            co.order_id,
+            co.member_account,
+            co.class_id,
+            co.order_date,
+            co.status,
+            co.completed_at,
+            EXISTS(SELECT 1 FROM class_review cr WHERE cr.order_id = co.order_id) AS reviewed,
+            ct.class_name,
+            ct.class_teacher,
+            ct.class_time,
+            ct.coach
+        FROM class_order co
+        LEFT JOIN class_table ct ON co.class_id = ct.class_id
+        WHERE co.member_account = #{memberAccount}
+        ORDER BY co.order_date DESC, co.order_id DESC
+    </select>
+
+    <select id="selectClassOrderByClassId" resultMap="ClassOrderResultMap">
+        SELECT 
+            co.order_id,
+            co.member_account,
+            co.class_id,
+            co.order_date,
+            co.status,
+            co.completed_at,
+            EXISTS(SELECT 1 FROM class_review cr WHERE cr.order_id = co.order_id) AS reviewed,
+            ct.class_name,
+            ct.class_teacher,
+            ct.class_time,
+            ct.coach,
+            m.member_name
+        FROM class_order co
+        LEFT JOIN class_table ct ON co.class_id = ct.class_id
+        LEFT JOIN member m ON co.member_account = m.member_account
+        WHERE co.class_id = #{classId}
+    </select>
+
+    <delete id="deleteClassOrder">
+        DELETE FROM class_order WHERE order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteByClassOrderId">
+        DELETE FROM class_order WHERE order_id = #{orderId}
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE class_order 
+        SET status = #{status},
+            completed_at = #{completedAt}
+        WHERE order_id = #{orderId}
+    </update>
+
+    <select id="countByMemberAndStatus" resultType="java.lang.Integer">
+        SELECT COUNT(*) 
+        FROM class_order 
+        WHERE member_account = #{memberAccount} 
+        AND status = #{status}
+    </select>
+
+    <select id="selectMemberByClassIdAndMemberAccount" resultMap="ClassOrderResultMap">
+        SELECT 
+            co.order_id,
+            co.member_account,
+            co.class_id,
+            co.order_date,
+            co.status,
+            co.completed_at,
+            EXISTS(SELECT 1 FROM class_review cr WHERE cr.order_id = co.order_id) AS reviewed,
+            ct.class_name,
+            ct.class_teacher,
+            ct.class_time,
+            ct.coach
+        FROM class_order co
+        LEFT JOIN class_table ct ON co.class_id = ct.class_id
+        WHERE co.class_id = #{classId} AND co.member_account = #{memberAccount}
+    </select>
+
+    <select id="selectMemberOrderList" resultMap="ClassOrderResultMap">
+        SELECT 
+            co.order_id,
+            co.member_account,
+            co.class_id,
+            co.order_date,
+            co.status,
+            co.completed_at,
+            EXISTS(SELECT 1 FROM class_review cr WHERE cr.order_id = co.order_id) AS reviewed,
+            ct.class_name,
+            ct.class_teacher,
+            ct.class_time,
+            ct.coach,
+            m.member_name
+        FROM class_order co
+        LEFT JOIN class_table ct ON co.class_id = ct.class_id
+        LEFT JOIN member m ON co.member_account = m.member_account
+        WHERE co.class_id = #{classId}
+    </select>
+
+    <select id="selectByClassOrderId" resultMap="ClassOrderResultMap">
+        SELECT 
+            co.order_id,
+            co.member_account,
+            co.class_id,
+            co.order_date,
+            co.status,
+            co.completed_at,
+            EXISTS(SELECT 1 FROM class_review cr WHERE cr.order_id = co.order_id) AS reviewed,
+            ct.class_name,
+            ct.class_teacher,
+            ct.class_time,
+            ct.coach
+        FROM class_order co
+        LEFT JOIN class_table ct ON co.class_id = ct.class_id
+        WHERE co.order_id = #{orderId}
+    </select>
+
+</mapper>

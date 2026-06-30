@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">会员卡查询</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item active">会员卡查询</li>
+                </ol>
+
+                <!-- 提示消息区域 -->
+                <div th:if="${message}" class="alert alert-info alert-dismissible fade show mb-4" role="alert">
+                    <span th:text="${message}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                    <span th:text="${error}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-id-card me-1"></i>
+                        会员卡查询
+                    </div>
+                    <div class="card-body">
+                        <!-- 查询表单 -->
+                        <div class="mb-3">
+                            <form th:action="@{/member/selByCard}" method="post" class="row g-2 align-items-center">
+                                <div class="col-auto">
+                                    <label for="memberAccount" class="col-form-label">会员账号/卡号：</label>
+                                </div>
+                                <div class="col-auto">
+                                    <input type="text" id="memberAccount" name="memberAccount" class="form-control"
+                                           placeholder="请输入会员账号或卡号" required>
+                                    <div class="invalid-feedback">请输入会员账号或卡号！</div>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="submit" class="btn btn-success">查询</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- 会员信息表格 -->
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped">
+                                <thead class="table-light">
+                                <tr>
+                                    <th scope="col">会员账号/卡号</th>
+                                    <th scope="col">姓名</th>
+                                    <th scope="col">办卡时间</th>
+                                    <th scope="col">性别</th>
+                                    <th scope="col">年龄</th>
+                                    <th scope="col">联系方式</th>
+                                    <th scope="col">身高 (cm)</th>
+                                    <th scope="col">体重 (kg)</th>
+                                    <th scope="col">购买课时</th>
+                                    <th scope="col">剩余课时</th>
+                                    <th scope="col">操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:if="${memberList == null or memberList.isEmpty()}">
+                                    <td colspan="11" class="text-center text-muted">暂无会员数据</td>
+                                </tr>
+                                <tr th:each="mem : ${memberList}">
+                                    <td th:text="${mem.memberAccount}">-</td>
+                                    <td th:text="${mem.memberName}">-</td>
+                                    <td th:text="${mem.cardTime}">-</td>
+                                    <td th:text="${mem.memberGender}">-</td>
+                                    <td th:text="${mem.memberAge}">-</td>
+                                    <td th:text="${mem.memberPhone}">-</td>
+                                    <td th:text="${mem.memberHeight}">-</td>
+                                    <td th:text="${mem.memberWeight}">-</td>
+                                    <td th:text="${mem.cardClass}">-</td>
+                                    <td th:text="${mem.cardNextClass}">-</td>
+                                    <td>
+                                        <a th:href="@{/member/toUpdateMember(memberAccount=${mem.memberAccount})}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit"></i> 编辑
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+<script type="text/javascript">
+    // 表单验证脚本
+    document.addEventListener('DOMContentLoaded', function() {
+        const forms = document.querySelectorAll('form');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    });
+</script>
+</body>
+</html>

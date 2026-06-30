@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">编辑员工</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/employee/selEmployee}">员工管理</a></li>
+                    <li class="breadcrumb-item active">编辑员工</li>
+                </ol>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-user-edit me-1"></i>
+                        编辑员工信息
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${employee == null}">
+                        </div>
+                        <div th:if="${employee != null}">
+                            <form th:action="@{/employee/updateEmployee}" th:object="${employee}" method="post" class="row g-3">
+                                <input type="hidden" th:field="*{employeeAccount}"/>
+
+                                <div class="col-md-6">
+                                    <label for="employeeAccount" class="form-label">工号</label>
+                                    <input type="text" class="form-control" id="employeeAccount" th:field="*{employeeAccount}" readonly="readonly">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="employeeName" class="form-label">姓名</label>
+                                    <input type="text" class="form-control" id="employeeName" th:field="*{employeeName}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="employeeGender" class="form-label">性别</label>
+                                    <select class="form-select" id="employeeGender" th:field="*{employeeGender}" required>
+                                        <option value="男">男</option>
+                                        <option value="女">女</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="employeeAge" class="form-label">年龄</label>
+                                    <input type="number" class="form-control" id="employeeAge" th:field="*{employeeAge}" min="18" max="100" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="entryTime" class="form-label">入职时间</label>
+                                    <input type="date" class="form-control" id="entryTime" th:field="*{entryTime}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="staff" class="form-label">职务</label>
+                                    <input type="text" class="form-control" id="staff" th:field="*{staff}" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="employeeMessage" class="form-label">备注信息</label>
+                                    <textarea class="form-control" id="employeeMessage" th:field="*{employeeMessage}" rows="3"></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-check me-1"></i> 确认修改
+                                    </button>
+                                    <a th:href="@{/employee/selEmployee}" class="btn btn-outline-secondary ms-2">
+                                        <i class="fas fa-arrow-left me-1"></i> 取消
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+<script type="text/javascript">
+    // Your validation script is preserved
+    document.querySelector('form')?.addEventListener('submit', function (e) {
+        const ageInput = document.getElementById('employeeAge');
+        if (ageInput) {
+            const age = ageInput.value;
+            if (age < 18 || age > 100) {
+                e.preventDefault();
+                alert('年龄必须在 18 到 100 之间！');
+            }
+        }
+    });
+</script>
+</body>
+</html>

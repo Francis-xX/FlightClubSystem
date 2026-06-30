@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" agent="Cursor">
+  <diagram id="table-relation-report" name="数据库表结构关系图">
+    <mxGraphModel dx="1245" dy="796" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="member" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="会员表 member&#xa;PK member_account&#xa;member_name&#xa;member_phone&#xa;card_class&#xa;card_expire_date" vertex="1">
+          <mxGeometry height="135" width="230" x="220" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="employee" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="员工表 employee&#xa;PK employee_account&#xa;employee_name&#xa;employee_phone&#xa;staff&#xa;entry_time" vertex="1">
+          <mxGeometry height="135" width="230" x="860" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="class_table" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="课程表 class_table&#xa;PK class_id&#xa;class_name&#xa;class_teacher&#xa;class_time&#xa;class_capacity" vertex="1">
+          <mxGeometry height="135" width="230" x="525" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="class_order" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="课程报名表 class_order&#xa;PK order_id&#xa;FK member_account&#xa;FK class_id&#xa;order_date&#xa;status" vertex="1">
+          <mxGeometry height="135" width="230" x="525" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="recharge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="充值续费表 recharge&#xa;PK recharge_id&#xa;FK member_account&#xa;recharge_amount&#xa;recharge_type&#xa;payment_status" vertex="1">
+          <mxGeometry height="135" width="230" x="180" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="fitness" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="训练记录表 member_fitness_record&#xa;PK record_id&#xa;FK member_account&#xa;record_date&#xa;weight / bmi&#xa;notes" vertex="1">
+          <mxGeometry height="160" width="220" x="200" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="appointment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="私教预约表 personal_training_appointment&#xa;PK appointment_id&#xa;FK member_account&#xa;FK coach_account&#xa;appointment_date&#xa;status" vertex="1">
+          <mxGeometry height="160" width="290" x="820" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="attendance" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="考勤表 attendance&#xa;PK attendance_id&#xa;FK employee_account&#xa;attendance_date&#xa;check_in_time&#xa;status" vertex="1">
+          <mxGeometry height="135" width="250" x="820" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="equipment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fontSize=18;fillColor=none;strokeColor=#333333;fontStyle=1;" value="器材表 equipment&#xa;PK equipment_id&#xa;equipment_name&#xa;equipment_type&#xa;equipment_quantity&#xa;equipment_status" vertex="1">
+          <mxGeometry height="135" width="230" x="525" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=18;strokeWidth=1.5;" target="class_order" value="1 : N">
+          <mxGeometry relative="1" x="0.5385" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="class_table" style="endArrow=block;html=1;fontSize=18;strokeWidth=1.5;" target="class_order" value="1 : N">
+          <mxGeometry relative="1" x="-0.3333" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=18;strokeWidth=1.5;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.213;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="recharge" value="1 : N">
+          <mxGeometry relative="1" x="0.4109" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=18;strokeWidth=1.5;" target="fitness" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=18;strokeWidth=1.5;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="appointment" value="1 : N">
+          <mxGeometry relative="1" x="0.3453" y="-20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="380" y="290" />
+              <mxPoint x="888" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="employee" style="endArrow=block;html=1;fontSize=18;strokeWidth=1.5;entryX=0.473;entryY=0.007;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.381;exitY=1.027;exitDx=0;exitDy=0;exitPerimeter=0;" target="appointment" value="1 : N">
+          <mxGeometry relative="1" x="-0.015" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="employee" style="endArrow=block;html=1;fontSize=18;strokeWidth=1.5;exitX=0.639;exitY=0.978;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="attendance" value="1 : N">
+          <mxGeometry relative="1" x="0.4324" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

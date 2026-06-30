@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">报名信息</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/class/selClass}">课程管理</a></li>
+                    <li class="breadcrumb-item active">报名信息</li>
+                </ol>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-info-circle me-1"></i>
+                        课程报名信息
+                    </div>
+                    <div class="card-body">
+                        <!-- 当 classOrderList 为空（该课程无人报名）时显示 -->
+                        <div th:if="${#lists.isEmpty(classOrderList)}" class="text-center py-5">
+                            <i class="fas fa-exclamation-circle fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">暂无报名信息！</p>
+                        </div>
+
+                        <!-- 当 classOrderList 不为空（该课程已有人报名）时显示 -->
+                        <div th:if="${not #lists.isEmpty(classOrderList)}">
+                            <div class="mb-4">
+                                <h5 class="mb-3">课程基本信息</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text bg-light">课程编号</span>
+                                            <div class="form-control" th:text="${classOrderList[0].classId}">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text bg-light">课程名称</span>
+                                            <div class="form-control" th:text="${classOrderList[0].className}">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text bg-light">开课时间</span>
+                                            <div class="form-control" th:text="${classOrderList[0].classBegin}">-</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h5 class="mb-3">报名会员列表</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-striped">
+                                        <thead class="table-light">
+                                        <tr>
+                                            <th scope="col">会员账号</th>
+                                            <th scope="col">会员姓名</th>
+                                            <th scope="col">报名时间</th>
+                                            <th scope="col">操作</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr th:each="order : ${classOrderList}">
+                                            <td th:text="${order.memberAccount}">-</td>
+                                            <td th:text="${order.memberName}">-</td>
+                                            <td th:text="${order.orderTime} ?: '-'">-</td>
+                                            <td>
+                                                <a th:href="@{/class/cancelOrder(classOrderId=${order.classOrderId}, classId=${order.classId})}" class="btn btn-sm btn-outline-danger"
+                                                   onclick="return confirmCancel()">
+                                                    <i class="fas fa-times-circle"></i> 取消报名
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a th:href="@{/class/selClass}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i> 返回课程列表
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+<script type="text/javascript">
+    function confirmCancel() {
+        return confirm("确定要取消此会员的报名吗？此操作无法恢复！");
+    }
+</script>
+</body>
+</html>

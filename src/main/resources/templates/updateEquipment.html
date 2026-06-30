@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">编辑器材</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/equipment/selEquipment}">器材管理</a></li>
+                    <li class="breadcrumb-item active">编辑器材</li>
+                </ol>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-dumbbell me-1"></i>
+                        编辑器材信息
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/equipment/updateEquipment}" method="post" th:object="${equipment}" class="row g-3">
+
+                            <input type="hidden" th:field="*{equipmentId}"/>
+
+                            <div class="col-md-6">
+                                <label for="equipmentId" class="form-label">器材ID (不可修改)</label>
+                                <input type="text" id="equipmentId" class="form-control" th:field="*{equipmentId}" readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="equipmentName" class="form-label">器材名称</label>
+                                <input type="text" id="equipmentName" class="form-control" th:field="*{equipmentName}" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="equipmentLocation" class="form-label">器材位置</label>
+                                <input type="text" id="equipmentLocation" class="form-control" th:field="*{equipmentLocation}" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="equipmentStatus" class="form-label">器材状态</label>
+                                <select class="form-select" id="equipmentStatus" th:field="*{equipmentStatus}" required>
+                                    <option value="正常">正常</option>
+                                    <option value="维修中">维修中</option>
+                                    <option value="已损坏">已损坏</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="equipmentMessage" class="form-label">备注信息</label>
+                                <textarea class="form-control" id="equipmentMessage" th:field="*{equipmentMessage}" rows="3"></textarea>
+                            </div>
+
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-check me-1"></i> 确认修改
+                                </button>
+                                <a th:href="@{/equipment/selEquipment}" class="btn btn-outline-secondary ms-2">
+                                    <i class="fas fa-arrow-left me-1"></i> 取消
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+</body>
+</html>

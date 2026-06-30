@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.MemberMapper">
+
+    <resultMap id="BaseResultMap" type="com.frankxie.pojo.Member">
+        <id property="memberAccount" column="member_account"/>
+        <result property="memberPassword" column="member_password"/>
+        <result property="memberName" column="member_name"/>
+        <result property="memberGender" column="member_gender"/>
+        <result property="memberAge" column="member_age"/>
+        <result property="memberHeight" column="member_height"/>
+        <result property="memberWeight" column="member_weight"/>
+        <result property="memberPhone" column="member_phone"/>
+        <result property="email" column="email"/>
+        <result property="cardClass" column="card_class"/>
+        <result property="cardBeginDate" column="card_begin_date"/>
+        <result property="cardExpireDate" column="card_expire_date"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM member
+    </select>
+
+    <insert id="insertMember" parameterType="com.frankxie.pojo.Member">
+        INSERT INTO member (member_account, member_name, member_password, member_gender, member_age, 
+                           member_height, member_weight, member_phone, email, card_class, 
+                           card_begin_date, card_expire_date)
+        VALUES (#{memberAccount}, #{memberName}, #{memberPassword}, #{memberGender}, #{memberAge}, 
+                #{memberHeight}, #{memberWeight}, #{memberPhone}, #{email}, #{cardClass}, 
+                #{cardBeginDate}, #{cardExpireDate})
+    </insert>
+
+    <update id="updateMemberByMemberAccount" parameterType="com.frankxie.pojo.Member">
+        UPDATE member
+        SET
+            member_name = #{memberName},
+            member_gender = #{memberGender},
+            member_age = #{memberAge},
+            member_height = #{memberHeight},
+            member_weight = #{memberWeight},
+            member_phone = #{memberPhone},
+            email = #{email},
+            card_class = #{cardClass},
+            card_begin_date = #{cardBeginDate},
+            card_expire_date = #{cardExpireDate}
+        WHERE member_account = #{memberAccount}
+    </update>
+
+    <select id="selectByAccountAndPassword" parameterType="com.frankxie.pojo.Member" resultMap="BaseResultMap">
+        SELECT * FROM member WHERE member_account = #{memberAccount} AND member_password = #{memberPassword}
+    </select>
+
+    <delete id="deleteByMemberAccount">
+        DELETE FROM member WHERE member_account = #{memberAccount}
+    </delete>
+
+    <select id="selectTotalCount" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM member
+    </select>
+
+    <select id="selectByMemberAccount" resultMap="BaseResultMap">
+        SELECT * FROM member WHERE member_account = #{memberAccount}
+    </select>
+    
+    <select id="selectExpiringMembers" resultMap="BaseResultMap">
+        SELECT * FROM member 
+        WHERE card_expire_date IS NOT NULL 
+        AND card_expire_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL #{days} DAY)
+        ORDER BY card_expire_date ASC
+    </select>
+    
+    <!-- Note: The following methods are kept for compatibility but won't work without corresponding database columns -->
+    <update id="incrementLoginFails">
+        <!-- This will fail if login_fails column doesn't exist -->
+        UPDATE member
+        SET login_fails = COALESCE(login_fails, 0) + 1
+        WHERE member_account = #{memberAccount}
+    </update>
+    
+    <update id="resetLoginFails">
+        <!-- This will fail if login_fails column doesn't exist -->
+        UPDATE member
+        SET login_fails = 0
+        WHERE member_account = #{memberAccount}
+    </update>
+    
+    <update id="lockAccount">
+        <!-- This will fail if is_locked/lock_time columns don't exist -->
+        UPDATE member
+        SET is_locked = 1, lock_time = NOW()
+        WHERE member_account = #{memberAccount}
+    </update>
+    
+    <update id="unlockAccount">
+        <!-- This will fail if is_locked/login_fails/lock_time columns don't exist -->
+        UPDATE member
+        SET is_locked = 0, login_fails = 0, lock_time = NULL
+        WHERE member_account = #{memberAccount}
+    </update>
+
+</mapper>

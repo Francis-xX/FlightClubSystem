@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.ClassTableMapper">
+
+    <resultMap id="BaseResultMap" type="com.frankxie.pojo.ClassTable">
+        <id property="classId" column="class_id"/>
+        <result property="className" column="class_name"/>
+        <result property="classTeacher" column="class_teacher"/>
+        <result property="classBegin" column="class_begin"/>
+        <result property="classTime" column="class_time"/>
+        <result property="classCapacity" column="class_capacity"/>
+        <result property="classEnrolled" column="class_enrolled"/>
+        <result property="classDescription" column="class_description"/>
+        <result property="coach" column="coach"/>
+        <result property="coachCertificationCount" column="coach_certification_count"/>
+        <result property="coachCertifiedLevel" column="coach_certified_level"/>
+        <result property="coachCertificationDisplay" column="coach_certification_display"/>
+        <result property="coachCertified" column="coach_certified"/>
+    </resultMap>
+
+    <sql id="CoachCertificationColumns">
+        COALESCE(cert.approved_certification_count, 0) AS coach_certification_count,
+        cert.highest_certified_level AS coach_certified_level,
+        CASE
+            WHEN COALESCE(cert.approved_certification_count, 0) > 0 THEN 1
+            ELSE 0
+        END AS coach_certified,
+        CASE
+            WHEN COALESCE(cert.approved_certification_count, 0) > 0 THEN
+                CONCAT('教练已认证',
+                    CASE
+                        WHEN cert.highest_certified_level IS NOT NULL AND cert.highest_certified_level != ''
+                        THEN CONCAT(' · ', cert.highest_certified_level)
+                        ELSE ''
+                    END,
+                    ' · ', cert.approved_certification_count, '项资质')
+            ELSE '教练暂未认证'
+        END AS coach_certification_display
+    </sql>
+
+    <sql id="CoachCertificationJoin">
+        LEFT JOIN employee e ON e.employee_name = ct.class_teacher
+        LEFT JOIN (
+            SELECT
+                employee_account,
+                COUNT(*) AS approved_certification_count,
+                CASE MAX(CASE coach_level
+                    WHEN '高级' THEN 3
+                    WHEN '中级' THEN 2
+                    WHEN '初级' THEN 1
+                    ELSE 0
+                END)
+                    WHEN 3 THEN '高级'
+                    WHEN 2 THEN '中级'
+                    WHEN 1 THEN '初级'
+                    ELSE NULL
+                END AS highest_certified_level
+            FROM coach_certification
+            WHERE review_status = '已通过'
+            GROUP BY employee_account
+        ) cert ON cert.employee_account = e.employee_account
+    </sql>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT ct.*, <include refid="CoachCertificationColumns" />
+        FROM class_table ct
+        <include refid="CoachCertificationJoin" />
+        ORDER BY ct.class_id ASC
+    </select>
+
+    <select id="selectByClassId" resultMap="BaseResultMap">
+        SELECT ct.*, <include refid="CoachCertificationColumns" />
+        FROM class_table ct
+        <include refid="CoachCertificationJoin" />
+        WHERE ct.class_id = #{classId}
+    </select>
+
+    <delete id="deleteClassByClassId">
+        DELETE FROM class_table WHERE class_id = #{classId}
+    </delete>
+
+    <delete id="deleteOrderByClassId">
+        DELETE FROM class_order WHERE class_id = #{classId}
+    </delete>
+
+    <insert id="insertClass" parameterType="com.frankxie.pojo.ClassTable" useGeneratedKeys="true" keyProperty="classId">
+        INSERT INTO class_table (
+            class_name,
+            class_teacher,
+            class_begin,
+            class_time,
+            class_capacity,
+            class_enrolled,
+            class_description,
+            coach
+        )
+        VALUES (
+            #{className},
+            #{classTeacher},
+            #{classBegin},
+            #{classTime},
+            #{classCapacity},
+            #{classEnrolled},
+            #{classDescription},
+            #{coach}
+        )
+    </insert>
+
+    <update id="updateClass" parameterType="com.frankxie.pojo.ClassTable">
+        UPDATE class_table
+        SET
+            class_name = #{className},
+            class_teacher = #{classTeacher},
+            class_begin = #{classBegin},
+            class_time = #{classTime},
+            class_capacity = #{classCapacity},
+            class_enrolled = #{classEnrolled},
+            class_description = #{classDescription},
+            coach = #{coach}
+        WHERE class_id = #{classId}
+    </update>
+
+    <update id="updateClassId">
+        UPDATE class_table
+        SET class_id = #{param2}
+        WHERE class_id = #{param1}
+    </update>
+
+    <update id="updateClassOrderClassId">
+        UPDATE class_order
+        SET class_id = #{param2}
+        WHERE class_id = #{param1}
+    </update>
+
+</mapper>

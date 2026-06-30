@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.RechargeMapper">
+
+    <resultMap id="BaseResultMap" type="com.frankxie.pojo.Recharge">
+        <id property="rechargeId" column="recharge_id"/>
+        <result property="memberAccount" column="member_account"/>
+        <result property="rechargeAmount" column="recharge_amount"/>
+        <result property="rechargeType" column="recharge_type"/>
+        <result property="rechargeDuration" column="recharge_duration"/>
+        <result property="rechargeDate" column="recharge_date"/>
+        <result property="paymentMethod" column="payment_method"/>
+        <result property="paymentStatus" column="payment_status"/>
+        <result property="oldExpireDate" column="old_expire_date"/>
+        <result property="newExpireDate" column="new_expire_date"/>
+        <result property="remark" column="remark"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <insert id="insertRecharge" parameterType="com.frankxie.pojo.Recharge" useGeneratedKeys="true" keyProperty="rechargeId">
+        INSERT INTO recharge (member_account, recharge_amount, recharge_type, recharge_duration, 
+                             payment_method, payment_status, old_expire_date, new_expire_date, remark)
+        VALUES (#{memberAccount}, #{rechargeAmount}, #{rechargeType}, #{rechargeDuration}, 
+                #{paymentMethod}, #{paymentStatus}, #{oldExpireDate}, #{newExpireDate}, #{remark})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM recharge WHERE recharge_id = #{rechargeId}
+    </select>
+
+    <select id="selectByMemberAccount" resultMap="BaseResultMap">
+        SELECT * FROM recharge WHERE member_account = #{memberAccount} ORDER BY recharge_date DESC
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM recharge ORDER BY recharge_date DESC
+    </select>
+
+    <select id="selectByDateRange" resultMap="BaseResultMap">
+        SELECT * FROM recharge 
+        WHERE recharge_date BETWEEN #{startDate} AND DATE_ADD(#{endDate}, INTERVAL 1 DAY)
+        ORDER BY recharge_date DESC
+    </select>
+
+    <select id="selectSuccessfulRecharges" resultMap="BaseResultMap">
+        SELECT * FROM recharge 
+        WHERE payment_status = '已到账'
+        ORDER BY recharge_date DESC
+    </select>
+
+    <select id="sumRechargeAmount" resultType="java.lang.Double">
+        SELECT COALESCE(SUM(recharge_amount), 0) FROM recharge
+    </select>
+
+    <select id="sumSuccessfulRechargeAmount" resultType="java.lang.Double">
+        SELECT COALESCE(SUM(recharge_amount), 0) FROM recharge WHERE payment_status = '已到账'
+    </select>
+
+    <select id="countRecharges" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM recharge
+    </select>
+
+    <select id="countSuccessfulRecharges" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM recharge WHERE payment_status = '已到账'
+    </select>
+
+    <update id="updateRecharge" parameterType="com.frankxie.pojo.Recharge">
+        UPDATE recharge
+        SET member_account = #{memberAccount},
+            recharge_amount = #{rechargeAmount},
+            recharge_type = #{rechargeType},
+            recharge_duration = #{rechargeDuration},
+            payment_method = #{paymentMethod},
+            payment_status = #{paymentStatus},
+            old_expire_date = #{oldExpireDate},
+            new_expire_date = #{newExpireDate},
+            remark = #{remark}
+        WHERE recharge_id = #{rechargeId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM recharge WHERE recharge_id = #{rechargeId}
+    </delete>
+
+</mapper>

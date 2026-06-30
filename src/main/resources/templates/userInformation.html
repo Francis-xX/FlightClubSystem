@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="userCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="userCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="userCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">个人信息</h1>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toUserMain}">主页</a></li>
+                    <li class="breadcrumb-item active">个人信息</li>
+                </ol>
+
+                <div class="row">
+                    <div class="col-lg-4">
+                        <!-- 会员信息卡片 -->
+                        <div class="card mb-4">
+                            <div class="card-body text-center p-4">
+                                <div class="position-relative mb-4 mx-auto" style="width: 150px; height: 150px;">
+                                    <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center bg-light rounded-circle">
+                                        <i class="fas fa-user-circle fa-6x text-primary opacity-50"></i>
+                                    </div>
+                                    <!-- 移除可能导致错误的头像引用 -->
+                                    <!-- <img th:if="${member != null && member.memberAvatar != null}" 
+                                        th:src="@{'/uploads/avatars/' + ${member.memberAvatar}}" 
+                                        alt="会员头像" 
+                                        class="position-absolute w-100 h-100 rounded-circle object-fit-cover" 
+                                        style="object-fit: cover;" /> -->
+                                </div>
+                                <h3 class="mb-1" th:text="${member != null ? member.memberName : '暂无数据'}">会员姓名</h3>
+                                <div class="text-muted mb-3">
+                                    <span class="badge bg-primary">会员</span>
+                                    <span th:if="${member != null && member.cardTime != null}" th:text="${'入会于 ' + member.cardTime}"></span>
+                                </div>
+                                
+                                <div class="d-flex justify-content-center mb-3">
+                                    <div class="me-3 text-center">
+                                        <h5 class="mb-0 fw-bold" th:text="${member != null && member.cardNextClass != null ? member.cardNextClass : '0'}">0</h5>
+                                        <small class="text-muted">剩余课时</small>
+                                    </div>
+                                    <div class="border-start ps-3 text-center">
+                                        <h5 class="mb-0 fw-bold" th:text="${member != null && member.memberHeight != null ? member.memberHeight : '0'}">0</h5>
+                                        <small class="text-muted">身高(cm)</small>
+                                    </div>
+                                    <div class="border-start ps-3 text-center">
+                                        <h5 class="mb-0 fw-bold" th:text="${member != null && member.memberWeight != null ? member.memberWeight : '0'}">0</h5>
+                                        <small class="text-muted">体重(kg)</small>
+                                    </div>
+                                </div>
+                                
+                                <a th:href="@{/user/toUpdateInfo}" class="btn btn-outline-primary w-100">
+                                    <i class="fas fa-edit me-1"></i> 编辑个人信息
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- BMI卡片 -->
+                        <div class="card mb-4" th:if="${member != null && member.memberHeight != null && member.memberWeight != null}">
+                            <div class="card-header">
+                                <i class="fas fa-heartbeat me-1"></i>
+                                健康指标
+                            </div>
+                            <div class="card-body">
+                                <h5 class="mb-3">BMI指数</h5>
+                                <div th:with="bmi=${bmi != null ? bmi : member.memberWeight / ((member.memberHeight / 100) * (member.memberHeight / 100))}">
+                                    <h3 class="mb-2 text-center" th:text="${#numbers.formatDecimal(bmi, 1, 1)}">0.0</h3>
+                                    
+                                    <!-- BMI进度条 -->
+                                    <div class="progress mb-3" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" th:style="'width: ' + ${bmi > 30 ? 100 : (bmi * 100 / 30)} + '%'" 
+                                            aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    
+                                    <!-- BMI解释 -->
+                                    <p class="mb-0 text-center">
+                                        <span class="badge" 
+                                            th:classappend="${bmi < 18.5 ? 'bg-info' : (bmi < 25 ? 'bg-success' : (bmi < 30 ? 'bg-warning' : 'bg-danger'))}"
+                                            th:text="${bmi < 18.5 ? '偏瘦' : (bmi < 25 ? '正常' : (bmi < 30 ? '超重' : '肥胖'))}"
+                                        >正常</span>
+                                        <small class="d-block mt-2 text-muted">
+                                            BMI是身体质量指数，用于评估体重与身高的比例
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-8">
+                        <!-- 会员信息表格 -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <i class="fas fa-user me-1"></i>
+                                会员详细信息
+                            </div>
+                            <div class="card-body">
+                                <div th:if="${member == null}">
+                                    <div class="alert alert-danger text-center" role="alert">
+                                        无法加载个人信息，请尝试重新登录或联系管理员。
+                                    </div>
+                                    <div class="text-center">
+                                        <a th:href="@{/toUserLogin}" class="btn btn-outline-primary">
+                                            <i class="fas fa-arrow-left me-1"></i> 返回登录
+                                        </a>
+                                    </div>
+                                </div>
+                                <div th:if="${member != null}" class="table-container">
+                                    <table class="table table-hover">
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-id-card me-2 text-primary"></i>会员账号/卡号：</td>
+                                            <td class="fw-bold" th:text="${member.memberAccount ?: '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-user me-2 text-primary"></i>姓名：</td>
+                                            <td class="fw-bold" th:text="${member.memberName ?: '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-venus-mars me-2 text-primary"></i>性别：</td>
+                                            <td th:text="${member.memberGender ?: '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-birthday-cake me-2 text-primary"></i>年龄：</td>
+                                            <td th:text="${member.memberAge ?: '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-phone me-2 text-primary"></i>联系方式：</td>
+                                            <td th:text="${member.memberPhone ?: '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-ruler-vertical me-2 text-primary"></i>身高：</td>
+                                            <td th:text="${member.memberHeight != null ? member.memberHeight + ' cm' : '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-weight me-2 text-primary"></i>体重：</td>
+                                            <td th:text="${member.memberWeight != null ? member.memberWeight + ' kg' : '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-calendar-alt me-2 text-primary"></i>办卡时间：</td>
+                                            <td th:text="${member.cardTime ?: '暂无数据'}"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align: right; width: 30%;"><i class="fas fa-clock me-2 text-primary"></i>剩余课时：</td>
+                                            <td>
+                                                <span class="fw-bold" th:text="${member.cardNextClass != null ? member.cardNextClass : '暂无数据'}"></span>
+                                                <span th:if="${member.cardNextClass != null && member.cardNextClass < 5}" class="badge bg-danger ms-2">课时即将用完</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="userCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="userCommon::common-scripts"></div>
+</body>
+</html>

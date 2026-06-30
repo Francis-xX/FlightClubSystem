@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" agent="Cursor">
+  <diagram id="图3-6 系统数据流图" name="图3-6 系统数据流图">
+    <mxGraphModel dx="1437" dy="918" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=15;labelBackgroundColor=none;" value="图3-6 系统数据流图" vertex="1">
+          <mxGeometry height="45" width="620" x="360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="管理员" vertex="1">
+          <mxGeometry height="70" width="150" x="70" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="member" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="会员" vertex="1">
+          <mxGeometry height="70" width="150" x="350" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="P1 登录认证 JWT 生成与校验" vertex="1">
+          <mxGeometry height="80" width="230" x="390" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="P2 后台业务管理 会员/员工/课程/器材/预约" vertex="1">
+          <mxGeometry height="90" width="260" x="500" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="P3 会员服务处理 报名/预约/充值/档案查询" vertex="1">
+          <mxGeometry height="90" width="260" x="375" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="P4 统计分析与提醒 财务报表/续费提醒/评价分析" vertex="1">
+          <mxGeometry height="90" width="280" x="5" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="D1 用户与角色数据 admin / admin_user / member" vertex="1">
+          <mxGeometry height="95" width="260" x="730" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="D2 业务基础数据 employee / class_table / equipment coach_certification / attendance" vertex="1">
+          <mxGeometry height="110" width="260" x="730" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="D3 交易与服务数据 class_order / class_review personal_training_appointment / recharge" vertex="1">
+          <mxGeometry height="110" width="260" x="730" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="shape=cylinder3d;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="D4 运营分析数据 finance_record / member_fitness_record notification / operation_log / renewal_config" vertex="1">
+          <mxGeometry height="107.5" width="260" x="730" y="742.5" as="geometry" />
+        </mxCell>
+        <mxCell id="de0" edge="1" parent="1" source="admin" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;" target="p1" value="账号密码">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de1" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;" target="p1" value="账号密码">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="de2" edge="1" parent="1" source="p1" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;" target="d1" value="认证查询">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de3" edge="1" parent="1" source="admin" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;entryX=0.077;entryY=0.193;entryDx=0;entryDy=0;entryPerimeter=0;" target="p2" value="管理请求">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de4" edge="1" parent="1" source="p2" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;exitX=0.902;exitY=0.774;exitDx=0;exitDy=0;exitPerimeter=0;" target="d2" value="维护/查询">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="354" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="de5" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;" target="p3" value="服务请求">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de6" edge="1" parent="1" source="p3" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;" target="d3" value="写入/查询">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de7" edge="1" parent="1" source="d3" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;entryX=0.905;entryY=0.15;entryDx=0;entryDy=0;entryPerimeter=0;" target="p4" value="统计数据">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de8" edge="1" parent="1" source="p4" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;" target="d4" value="财务/档案/通知/日志">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="de9" edge="1" parent="1" source="p4" style="endArrow=block;html=1;fontSize=15;labelBackgroundColor=none;fontColor=default;" target="admin" value="报表与提醒">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

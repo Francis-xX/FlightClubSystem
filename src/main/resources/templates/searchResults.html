@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <h1 class="mt-4">搜索结果</h1>
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item active">搜索结果</li>
+                </ol>
+
+                <!-- 提示消息 -->
+                <div id="alertContainer">
+                    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-1"></i>
+                        <span th:text="${errorMessage}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <!-- 搜索结果统计 -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <i class="fas fa-search me-1"></i>
+                        搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${searchQuery}">
+                            <h5>关键词: <span class="badge bg-secondary" th:text="${searchQuery}"></span></h5>
+                            <p>共找到 <strong th:text="${totalResults}">0</strong> 条结果</p>
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card bg-primary text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><i class="fas fa-user me-2"></i>会员</h5>
+                                            <p class="card-text display-6" th:text="${resultCounts.members}">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card bg-success text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><i class="fas fa-user-tie me-2"></i>员工</h5>
+                                            <p class="card-text display-6" th:text="${resultCounts.employees}">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card bg-warning text-dark">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><i class="fas fa-table-tennis me-2"></i>器材</h5>
+                                            <p class="card-text display-6" th:text="${resultCounts.equipment}">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card bg-info text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><i class="fas fa-calendar-alt me-2"></i>课程</h5>
+                                            <p class="card-text display-6" th:text="${resultCounts.classes}">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div th:unless="${searchQuery}" class="alert alert-info">
+                            <i class="fas fa-info-circle me-1"></i>
+                            请在顶部搜索框输入关键词进行搜索
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 会员搜索结果 -->
+                <div class="card mb-4" th:if="${members != null && members.size() > 0}">
+                    <div class="card-header">
+                        <i class="fas fa-user me-1"></i>
+                        会员搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="memberResultTable" width="100%" cellspacing="0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>会员卡号</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>联系电话</th>
+                                    <th>办卡日期</th>
+                                    <th>到期日期</th>
+                                    <th>操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="mem : ${members}">
+                                    <td th:text="${mem.memberAccount}"></td>
+                                    <td th:text="${mem.memberName}"></td>
+                                    <td>
+                                        <span th:if="${mem.memberGender == '男'}" class="text-primary">
+                                            <i class="fas fa-mars me-1"></i>
+                                            <span th:text="${mem.memberGender}"></span>
+                                        </span>
+                                        <span th:if="${mem.memberGender == '女'}" class="text-danger">
+                                            <i class="fas fa-venus me-1"></i>
+                                            <span th:text="${mem.memberGender}"></span>
+                                        </span>
+                                        <span th:if="${mem.memberGender != '男' and mem.memberGender != '女'}" th:text="${mem.memberGender}">-</span>
+                                    </td>
+                                    <td th:text="${mem.memberPhone}"></td>
+                                    <td th:text="${mem.cardTime}"></td>
+                                    <td th:text="${#dates.format(mem.cardExpireDate, 'yyyy-MM-dd')}"></td>
+                                    <td>
+                                        <a th:href="@{/member/toUpdateMember/{memberAccount}(memberAccount=${mem.memberAccount})}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-edit"></i> 查看
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 员工搜索结果 -->
+                <div class="card mb-4" th:if="${employees != null && employees.size() > 0}">
+                    <div class="card-header">
+                        <i class="fas fa-user-tie me-1"></i>
+                        员工搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="employeeResultTable" width="100%" cellspacing="0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>工号</th>
+                                    <th>姓名</th>
+                                    <th>性别</th>
+                                    <th>年龄</th>
+                                    <th>入职时间</th>
+                                    <th>职位</th>
+                                    <th>操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="emp : ${employees}">
+                                    <td th:text="${emp.employeeAccount}"></td>
+                                    <td th:text="${emp.employeeName}"></td>
+                                    <td>
+                                        <span th:if="${emp.employeeGender == '男'}" class="text-primary">
+                                            <i class="fas fa-mars me-1"></i>
+                                            <span th:text="${emp.employeeGender}"></span>
+                                        </span>
+                                        <span th:if="${emp.employeeGender == '女'}" class="text-danger">
+                                            <i class="fas fa-venus me-1"></i>
+                                            <span th:text="${emp.employeeGender}"></span>
+                                        </span>
+                                        <span th:if="${emp.employeeGender != '男' and emp.employeeGender != '女'}" th:text="${emp.employeeGender}">-</span>
+                                    </td>
+                                    <td th:text="${emp.employeeAge}"></td>
+                                    <td th:text="${emp.entryTime}"></td>
+                                    <td th:text="${emp.staff}"></td>
+                                    <td>
+                                        <a th:href="@{/employee/toUpdateEmployee/{employeeAccount}(employeeAccount=${emp.employeeAccount})}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-edit"></i> 查看
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 器材搜索结果 -->
+                <div class="card mb-4" th:if="${equipment != null && equipment.size() > 0}">
+                    <div class="card-header">
+                        <i class="fas fa-table-tennis me-1"></i>
+                        器材搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="equipmentResultTable" width="100%" cellspacing="0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>器材编号</th>
+                                    <th>器材名称</th>
+                                    <th>器材位置</th>
+                                    <th>器材状态</th>
+                                    <th>备注信息</th>
+                                    <th>操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="equip : ${equipment}">
+                                    <td th:text="${equip.equipmentId}"></td>
+                                    <td th:text="${equip.equipmentName}"></td>
+                                    <td th:text="${equip.equipmentLocation}"></td>
+                                    <td>
+                                        <span th:if="${equip.equipmentStatus == '正常'}" class="badge bg-success">正常</span>
+                                        <span th:if="${equip.equipmentStatus == '维修中'}" class="badge bg-warning">维修中</span>
+                                        <span th:if="${equip.equipmentStatus == '损坏'}" class="badge bg-danger">损坏</span>
+                                        <span th:if="${equip.equipmentStatus != '正常' and equip.equipmentStatus != '维修中' and equip.equipmentStatus != '损坏'}" th:text="${equip.equipmentStatus}">-</span>
+                                    </td>
+                                    <td th:text="${equip.equipmentMessage ?: '-'}"></td>
+                                    <td>
+                                        <a th:href="@{/equipment/toUpdateEquipment/{equipmentId}(equipmentId=${equip.equipmentId})}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-edit"></i> 查看
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 课程搜索结果 -->
+                <div class="card mb-4" th:if="${classes != null && classes.size() > 0}">
+                    <div class="card-header">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        课程搜索结果
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="classResultTable" width="100%" cellspacing="0">
+                                <thead class="table-light">
+                                <tr>
+                                    <th>课程编号</th>
+                                    <th>课程名称</th>
+                                    <th>开课日期</th>
+                                    <th>课程时长</th>
+                                    <th>教练</th>
+                                    <th>操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="cls : ${classes}">
+                                    <td th:text="${cls.classId}"></td>
+                                    <td th:text="${cls.className}"></td>
+                                    <td th:text="${cls.classBegin}"></td>
+                                    <td th:text="${cls.classTime}"></td>
+                                    <td th:text="${cls.coach}"></td>
+                                    <td>
+                                        <a th:href="@{/class/toUpdateClass/{classId}(classId=${cls.classId})}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-edit"></i> 查看
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 无搜索结果 -->
+                <div th:if="${totalResults != null && totalResults == 0}" class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-1"></i>
+                    没有找到与 "<span th:text="${searchQuery}"></span>" 相关的结果
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+
+<script>
+    $(document).ready(function() {
+        // 初始化搜索结果表格
+        if ($.fn.DataTable) {
+            if ($('#memberResultTable').length > 0) {
+                $('#memberResultTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Chinese.json'
+                    },
+                    responsive: true,
+                    pageLength: 5
+                });
+            }
+            
+            if ($('#employeeResultTable').length > 0) {
+                $('#employeeResultTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Chinese.json'
+                    },
+                    responsive: true,
+                    pageLength: 5
+                });
+            }
+            
+            if ($('#equipmentResultTable').length > 0) {
+                $('#equipmentResultTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Chinese.json'
+                    },
+                    responsive: true,
+                    pageLength: 5
+                });
+            }
+            
+            if ($('#classResultTable').length > 0) {
+                $('#classResultTable').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Chinese.json'
+                    },
+                    responsive: true,
+                    pageLength: 5
+                });
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

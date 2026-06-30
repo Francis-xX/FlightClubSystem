@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="Cursor">
+  <diagram id="图3-5 系统E-R图" name="图3-5 系统E-R图">
+    <mxGraphModel dx="1557" dy="995" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="member" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="会员 member PK member_account 密码/姓名/性别/年龄 身高/体重/电话/邮箱 卡类型/开始日期/到期日期" vertex="1">
+          <mxGeometry height="155" width="270" x="60" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="employee" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="员工 employee PK employee_account 姓名/电话/职位/staff 薪资/入职时间" vertex="1">
+          <mxGeometry height="155" width="270" x="810" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="class" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="课程 class_table PK class_id 课程名/教练/时间 容量/已报名/描述" vertex="1">
+          <mxGeometry height="155" width="270" x="430" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="order" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="课程订单 class_order PK order_id FK member_account FK class_id 报名时间/status" vertex="1">
+          <mxGeometry height="155" width="270" x="430" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="课程评价 class_review PK review_id FK order_id/class_id/member_account 教练名/评分/评价内容" vertex="1">
+          <mxGeometry height="155" width="270" x="430" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="recharge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="充值续费 recharge PK recharge_id FK member_account 金额/类型/时长 支付方式/状态 新旧到期日期" vertex="1">
+          <mxGeometry height="155" width="270" x="60" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="finance" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="财务记录 finance_record PK record_id 日期/收支类型/分类 金额/关联账号/操作员" vertex="1">
+          <mxGeometry height="155" width="270" x="60" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="fitness" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="训练档案 member_fitness_record PK record_id FK member_account 体重/体脂/肌肉量/BMI 胸围/腰围/臀围" vertex="1">
+          <mxGeometry height="155" width="270" x="1160" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="notice" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="通知 notification PK id 类型/标题/内容 FK member_account 创建时间/是否已读" vertex="1">
+          <mxGeometry height="155" width="270" x="1160" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="pt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="私教预约 personal_training_appointment PK appointment_id FK member_account FK coach_account(employee) 日期/开始结束时间/状态" vertex="1">
+          <mxGeometry height="155" width="270" x="810" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="att" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="员工考勤 attendance PK attendance_id FK employee_account 签到/签退/日期/状态 工作时长/备注" vertex="1">
+          <mxGeometry height="155" width="270" x="810" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="cert" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="教练资质 coach_certification PK certification_id FK employee_account 证书名/编号/机构 有效期/等级/审核状态" vertex="1">
+          <mxGeometry height="155" width="270" x="1160" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="equip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="器材 equipment PK equipment_id 名称/类型/数量 位置/状态/购买日期" vertex="1">
+          <mxGeometry height="155" width="270" x="810" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="log" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="操作日志 operation_log PK id 操作人/模块/动作/对象 IP/结果/时间" vertex="1">
+          <mxGeometry height="155" width="270" x="430" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="config" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=19;labelBackgroundColor=none;" value="续费提醒配置 renewal_reminder_config PK config_id 提前天数/提醒级别 消息模板/启用状态" vertex="1">
+          <mxGeometry height="155" width="270" x="1160" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="re0" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="order" value="1:N 报名">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1" edge="1" parent="1" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="order" value="1:N 被报名">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="290" />
+            </Array>
+            <mxPoint x="565" y="275" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re2" edge="1" parent="1" source="order" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="review" value="1:1 评价">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3" edge="1" parent="1" source="class" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="review" value="1:N 评价">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re4" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="review" value="1:N 评价">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re5" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="recharge" value="1:N 充值">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re6" edge="1" parent="1" source="recharge" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="finance" value="关联生成">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re7" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="fitness" value="1:N 档案">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re8" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="notice" value="1:N 通知">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re9" edge="1" parent="1" source="member" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="pt" value="1:N 预约">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re10" edge="1" parent="1" source="employee" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="pt" value="1:N 教练预约">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re11" edge="1" parent="1" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="att" value="1:N 考勤">
+          <mxGeometry relative="1" x="-0.0012" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1140" y="450" />
+            </Array>
+            <mxPoint x="945" y="275" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re12" edge="1" parent="1" source="employee" style="endArrow=block;html=1;fontSize=19;labelBackgroundColor=none;fontColor=default;" target="cert" value="1:N 资质">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

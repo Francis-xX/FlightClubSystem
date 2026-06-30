@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.ClassReviewMapper">
+
+    <resultMap id="ClassReviewResultMap" type="com.frankxie.pojo.ClassReview">
+        <id property="reviewId" column="review_id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="classId" column="class_id"/>
+        <result property="memberAccount" column="member_account"/>
+        <result property="coachName" column="coach_name"/>
+        <result property="rating" column="rating"/>
+        <result property="reviewContent" column="review_content"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="className" column="class_name"/>
+        <result property="classTime" column="class_time"/>
+        <result property="memberName" column="member_name"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.frankxie.pojo.ClassReview" useGeneratedKeys="true" keyProperty="reviewId">
+        INSERT INTO class_review (order_id, class_id, member_account, coach_name, rating, review_content, created_at)
+        VALUES (#{orderId}, #{classId}, #{memberAccount}, #{coachName}, #{rating}, #{reviewContent}, NOW())
+    </insert>
+
+    <select id="selectByOrderId" resultMap="ClassReviewResultMap">
+        SELECT cr.review_id,
+               cr.order_id,
+               cr.class_id,
+               cr.member_account,
+               cr.coach_name,
+               cr.rating,
+               cr.review_content,
+               cr.created_at,
+               ct.class_name,
+               ct.class_time,
+               m.member_name
+        FROM class_review cr
+        LEFT JOIN class_table ct ON cr.class_id = ct.class_id
+        LEFT JOIN member m ON cr.member_account = m.member_account
+        WHERE cr.order_id = #{orderId}
+    </select>
+
+    <select id="selectByMemberAccount" resultMap="ClassReviewResultMap">
+        SELECT cr.review_id,
+               cr.order_id,
+               cr.class_id,
+               cr.member_account,
+               cr.coach_name,
+               cr.rating,
+               cr.review_content,
+               cr.created_at,
+               ct.class_name,
+               ct.class_time,
+               m.member_name
+        FROM class_review cr
+        LEFT JOIN class_table ct ON cr.class_id = ct.class_id
+        LEFT JOIN member m ON cr.member_account = m.member_account
+        WHERE cr.member_account = #{memberAccount}
+        ORDER BY cr.created_at DESC
+    </select>
+
+    <select id="selectCoachRanking" resultType="java.util.HashMap">
+        SELECT cr.coach_name AS coachName,
+               COUNT(*) AS reviewCount,
+               ROUND(AVG(cr.rating), 2) AS averageRating,
+               SUM(CASE WHEN cr.rating &lt;= 2 THEN 1 ELSE 0 END) AS lowScoreCount,
+               MAX(cr.created_at) AS latestReviewTime
+        FROM class_review cr
+        GROUP BY cr.coach_name
+        ORDER BY averageRating DESC, reviewCount DESC, latestReviewTime DESC
+    </select>
+
+    <select id="selectLowScoreAlerts" resultType="java.util.HashMap">
+        SELECT cr.review_id AS reviewId,
+               cr.order_id AS orderId,
+               cr.class_id AS classId,
+               cr.coach_name AS coachName,
+               cr.rating AS rating,
+               cr.review_content AS reviewContent,
+               cr.created_at AS createdAt,
+               ct.class_name AS className,
+               ct.class_time AS classTime,
+               m.member_name AS memberName,
+               cr.member_account AS memberAccount
+        FROM class_review cr
+        LEFT JOIN class_table ct ON cr.class_id = ct.class_id
+        LEFT JOIN member m ON cr.member_account = m.member_account
+        WHERE cr.rating &lt;= #{threshold}
+        ORDER BY cr.created_at DESC
+    </select>
+</mapper>

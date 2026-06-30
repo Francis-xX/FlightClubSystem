@@ -1,0 +1,81 @@
+<mxfile host="app.diagrams.net" agent="Cursor">
+  <diagram id="login-flow" name="系统登录流程图">
+    <mxGraphModel dx="1888" dy="975" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;labelBackgroundColor=none;" value="开始" vertex="1">
+          <mxGeometry height="55" width="120" x="410" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="choose" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="选择登录入口&#xa;管理员登录 / 会员登录" vertex="1">
+          <mxGeometry height="70" width="180" x="380" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="输入账号和密码" vertex="1">
+          <mxGeometry height="55" width="160" x="390" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="submit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="前端提交登录请求" vertex="1">
+          <mxGeometry height="55" width="180" x="380" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="verify" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="后端校验账号密码" vertex="1">
+          <mxGeometry height="55" width="180" x="380" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="pass" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="验证是否通过？" vertex="1">
+          <mxGeometry height="100" width="120" x="410" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="fail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="返回登录失败提示" vertex="1">
+          <mxGeometry height="60" width="200" x="160" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="token" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="生成 JWT Token&#xa;记录账号与用户类型" vertex="1">
+          <mxGeometry height="70" width="200" x="370" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="store" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="前端保存登录状态&#xa;Token 与角色信息" vertex="1">
+          <mxGeometry height="70" width="200" x="370" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="进入管理员端" vertex="1">
+          <mxGeometry height="55" width="180" x="630" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;labelBackgroundColor=none;" value="进入会员端" vertex="1">
+          <mxGeometry height="55" width="180" x="650" y="837.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="endArrow=block;html=1;labelBackgroundColor=none;fontColor=default;" target="choose">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="choose" style="endArrow=block;html=1;labelBackgroundColor=none;fontColor=default;" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="input" style="endArrow=block;html=1;labelBackgroundColor=none;fontColor=default;" target="submit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="submit" style="endArrow=block;html=1;labelBackgroundColor=none;fontColor=default;" target="verify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="verify" style="endArrow=block;html=1;labelBackgroundColor=none;fontColor=default;" target="pass">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="pass" style="endArrow=block;html=1;fontSize=13;labelBackgroundColor=none;fontColor=default;" target="fail" value="否">
+          <mxGeometry relative="1" x="-0.2" y="-20" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="pass" style="endArrow=block;html=1;fontSize=13;labelBackgroundColor=none;fontColor=default;" target="token" value="是">
+          <mxGeometry relative="1" x="-0.6" y="10" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="token" style="endArrow=block;html=1;labelBackgroundColor=none;fontColor=default;" target="store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="store" style="endArrow=block;html=1;fontSize=13;labelBackgroundColor=none;fontColor=default;" target="admin" value="管理员">
+          <mxGeometry relative="1" x="-0.0412" y="-21" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="store" style="endArrow=block;html=1;fontSize=13;labelBackgroundColor=none;fontColor=default;" target="user" value="会员">
+          <mxGeometry relative="1" y="-15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

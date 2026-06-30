@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="adminCommon::common-header"></head>
+<body class="sb-nav-fixed">
+<nav th:replace="adminCommon::common-navbar"></nav>
+<div id="layoutSidenav">
+    <div th:replace="adminCommon::common-sidenav"></div>
+
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+                    <h1 class="mb-0">会员管理</h1>
+                    <a th:href="@{/member/toAddMember}" class="btn btn-success">
+                        <i class="fas fa-plus-circle me-1"></i> 添加会员
+                    </a>
+                </div>
+
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                    <li class="breadcrumb-item active">会员管理</li>
+                </ol>
+
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                        <i class="fas fa-user-friends me-1"></i>
+                        会员信息表
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <input type="text" id="memberSearch" class="form-control form-control-sm me-2" placeholder="搜索会员...">
+                                <button id="refreshTable" class="btn btn-sm btn-outline-secondary">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                        <div class="table-responsive">
+                                <table id="datatablesSimple" class="table table-hover">
+                                    <thead>
+                                <tr>
+                                    <th scope="col">会员账号/卡号</th>
+                                    <th scope="col">姓名</th>
+                                    <th scope="col">办卡时间</th>
+                                    <th scope="col">性别</th>
+                                    <th scope="col">年龄</th>
+                                    <th scope="col">联系方式</th>
+                                    <th scope="col">身高 (cm)</th>
+                                    <th scope="col">体重 (kg)</th>
+                                    <th scope="col">购买课时</th>
+                                    <th scope="col">剩余课时</th>
+                                    <th scope="col">操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:if="${memberList == null or memberList.isEmpty()}">
+                                        <td colspan="11" class="text-center py-5">
+                                            <div class="empty-state">
+                                                <i class="fas fa-users"></i>
+                                                <p class="empty-state-text">暂无会员数据</p>
+                                            </div>
+                                        </td>
+                                </tr>
+                                    <tr th:each="mem : ${memberList}" class="fade-in">
+                                    <td th:text="${mem.memberAccount}">-</td>
+                                    <td th:text="${mem.memberName}">-</td>
+                                    <td th:text="${mem.cardTime}">-</td>
+                                        <td>
+                                            <span th:if="${mem.memberGender == '男'}" class="text-primary">
+                                                <i class="fas fa-mars me-1"></i>
+                                                <span th:text="${mem.memberGender}"></span>
+                                            </span>
+                                            <span th:if="${mem.memberGender == '女'}" class="text-danger">
+                                                <i class="fas fa-venus me-1"></i>
+                                                <span th:text="${mem.memberGender}"></span>
+                                            </span>
+                                            <span th:if="${mem.memberGender != '男' and mem.memberGender != '女'}" th:text="${mem.memberGender}">-</span>
+                                        </td>
+                                    <td th:text="${mem.memberAge}">-</td>
+                                    <td th:text="${mem.memberPhone}">-</td>
+                                    <td th:text="${mem.memberHeight}">-</td>
+                                    <td th:text="${mem.memberWeight}">-</td>
+                                    <td th:text="${mem.cardClass}">-</td>
+                                        <td>
+                                            <span th:if="${mem.cardNextClass > 10}" class="status-badge status-normal" th:text="${mem.cardNextClass}"></span>
+                                            <span th:if="${mem.cardNextClass <= 10 && mem.cardNextClass > 0}" class="status-badge status-maintenance" th:text="${mem.cardNextClass}"></span>
+                                            <span th:if="${mem.cardNextClass <= 0}" class="status-badge status-damaged" th:text="${mem.cardNextClass}"></span>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <a th:href="@{/member/toUpdateMember/{acc}(acc=${mem.memberAccount})}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a th:href="@{/member/delMember/{acc}(acc=${mem.memberAccount})}" class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirmDelete()">
+                                                    <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                            </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="adminCommon::common-footer"></footer>
+    </div>
+</div>
+
+<div th:include="adminCommon::common-scripts"></div>
+<script type="text/javascript">
+    function confirmDelete() {
+        return confirm("确定要删除此会员吗？此操作无法恢复！");
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // 表格搜索功能
+        const searchInput = document.getElementById('memberSearch');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const searchValue = this.value.toLowerCase();
+                const tableRows = document.querySelectorAll('#datatablesSimple tbody tr');
+                
+                tableRows.forEach(row => {
+                    if (row.querySelector('td[colspan]')) return; // 跳过空状态行
+                    
+                    let found = false;
+                    const cells = row.querySelectorAll('td');
+                    cells.forEach(cell => {
+                        if (cell.textContent.toLowerCase().includes(searchValue)) {
+                            found = true;
+                        }
+                    });
+                    
+                    row.style.display = found ? '' : 'none';
+                });
+            });
+        }
+        
+        // 刷新按钮功能
+        const refreshBtn = document.getElementById('refreshTable');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', function() {
+                location.reload();
+            });
+        }
+    });
+</script>
+</body>
+</html>

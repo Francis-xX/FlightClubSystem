@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="adminCommon::common-header"></head>
+
+<body class="sb-nav-fixed">
+    <nav th:replace="adminCommon::common-navbar"></nav>
+    <div id="layoutSidenav">
+        <div th:replace="adminCommon::common-sidenav"></div>
+
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">即将到期会员</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a th:href="@{/toAdminMain}">主页</a></li>
+                        <li class="breadcrumb-item active">即将到期会员</li>
+                    </ol>
+
+                    <!-- 提示消息 -->
+                    <div id="alertContainer">
+                        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show"
+                            role="alert">
+                            <i class="fas fa-check-circle me-1"></i>
+                            <span th:text="${successMessage}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show"
+                            role="alert">
+                            <i class="fas fa-exclamation-circle me-1"></i>
+                            <span th:text="${errorMessage}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header bg-warning text-white">
+                            <i class="fas fa-exclamation-circle me-1"></i>
+                            即将到期会员列表
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${#lists.isEmpty(expiringMembers)}" class="alert alert-info">
+                                <i class="fas fa-info-circle me-1"></i>
+                                暂无即将到期的会员
+                            </div>
+
+                            <div th:if="${not #lists.isEmpty(expiringMembers)}" class="mb-3">
+                                <button type="button" class="btn btn-success" id="sendBatchRemindersBtn">
+                                    <i class="fas fa-paper-plane"></i> 批量发送到期提醒
+                                </button>
+                                <span class="text-muted ms-2">向所有即将到期的会员发送提醒</span>
+                            </div>
+
+                            <div th:if="${not #lists.isEmpty(expiringMembers)}" class="table-responsive">
+                                <table class="table table-bordered table-hover" id="expiringMembersTable" width="100%"
+                                    cellspacing="0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>会员卡号</th>
+                                            <th>姓名</th>
+                                            <th>性别</th>
+                                            <th>联系电话</th>
+                                            <th>办卡日期</th>
+                                            <th>到期日期</th>
+                                            <th>剩余天数</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="mem : ${expiringMembers}" class="fade-in">
+                                            <td th:text="${mem.memberAccount}"></td>
+                                            <td th:text="${mem.memberName}"></td>
+                                            <td>
+                                                <span th:if="${mem.memberGender == '男'}" class="text-primary">
+                                                    <i class="fas fa-mars me-1"></i>
+                                                    <span th:text="${mem.memberGender}"></span>
+                                                </span>
+                                                <span th:if="${mem.memberGender == '女'}" class="text-danger">
+                                                    <i class="fas fa-venus me-1"></i>
+                                                    <span th:text="${mem.memberGender}"></span>
+                                                </span>
+                                                <span th:if="${mem.memberGender != '男' and mem.memberGender != '女'}"
+                                                    th:text="${mem.memberGender}">-</span>
+                                            </td>
+                                            <td th:text="${mem.memberPhone}"></td>
+                                            <td th:text="${mem.cardTime}"></td>
+                                            <td th:text="${#dates.format(mem.cardExpireDate, 'yyyy-MM-dd')}"></td>
+                                            <td>
+                                                <span
+                                                    th:with="daysLeft=${T(java.time.temporal.ChronoUnit).DAYS.between(T(java.time.LocalDate).now(), T(java.time.LocalDate).parse(#dates.format(mem.cardExpireDate, 'yyyy-MM-dd')))}">
+                                                    <span th:text="${daysLeft}"></span> 天
+                                                    <span th:if="${daysLeft <= 7}" class="badge bg-danger">紧急</span>
+                                                    <span th:if="${daysLeft > 7 && daysLeft <= 15}"
+                                                        class="badge bg-warning">注意</span>
+                                                    <span th:if="${daysLeft > 15}" class="badge bg-info">提醒</span>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <a th:href="@{/member/toUpdateMember/{memberAccount}(memberAccount=${mem.memberAccount})}"
+                                                        class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-edit"></i> 编辑
+                                                    </a>
+                                                    <button type="button" class="btn btn-success btn-sm"
+                                                        onclick="sendReminder(this)"
+                                                        th:data-account="${mem.memberAccount}"
+                                                        th:data-name="${mem.memberName}"
+                                                        th:data-phone="${mem.memberPhone}"
+                                                        th:data-expire="${#dates.format(mem.cardExpireDate, 'yyyy-MM-dd')}">
+                                                        <i class="fas fa-bell"></i> 发送提醒
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer th:replace="adminCommon::common-footer"></footer>
+        </div>
+    </div>
+
+    <!-- 提醒模态框 -->
+    <div class="modal fade" id="reminderModal" tabindex="-1" aria-labelledby="reminderModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reminderModalLabel">发送会员卡到期提醒</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reminderForm">
+                        <div class="mb-3">
+                            <label for="memberName" class="form-label">会员姓名</label>
+                            <input type="text" class="form-control" id="memberName" readonly>
+                            <input type="hidden" id="memberAccount">
+                        </div>
+                        <div class="mb-3">
+                            <label for="memberPhone" class="form-label">联系电话</label>
+                            <input type="text" class="form-control" id="memberPhone" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="expireDate" class="form-label">到期日期</label>
+                            <input type="text" class="form-control" id="expireDate" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reminderMessage" class="form-label">提醒消息</label>
+                            <textarea class="form-control" id="reminderMessage" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="sendReminderBtn">发送提醒</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成功提示模态框 -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="successModalLabel">操作成功</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-check-circle text-success fa-4x mb-3"></i>
+                    <p id="successMessage">提醒已成功发送！</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量发送提醒模态框 -->
+    <div class="modal fade" id="batchReminderModal" tabindex="-1" aria-labelledby="batchReminderModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="batchReminderModalLabel">批量发送到期提醒</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="batchReminderForm">
+                        <div class="mb-3">
+                            <label for="messageTemplate" class="form-label">提醒消息模板</label>
+                            <p class="text-muted small">使用 {name} 表示会员姓名，{expireDate} 表示到期日期</p>
+                            <textarea class="form-control" id="messageTemplate" rows="5">尊敬的{name}会员，您好！
+
+您的会员卡将于{expireDate}到期，为了不影响您的健身体验，请及时续费。
+
+感谢您对我们搏击俱乐部的支持！</textarea>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> 此操作将向所有显示在列表中的即将到期会员发送提醒
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="sendBatchBtn">发送提醒</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量发送结果模态框 -->
+    <div class="modal fade" id="batchResultModal" tabindex="-1" aria-labelledby="batchResultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="batchResultModalLabel">批量发送结果</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="batchResultContent">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">加载中...</span>
+                        </div>
+                        <p>正在处理...</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:include="adminCommon::common-scripts"></div>
+
+    <script>
+        $(document).ready(function () {
+            // 初始化默认提醒消息
+            $('#reminderModal').on('show.bs.modal', function () {
+                var name = $('#memberName').val();
+                var expireDate = $('#expireDate').val();
+                var defaultMessage = "尊敬的" + name + "会员，您好！\n\n您的会员卡将于" + expireDate + "到期，为了不影响您的训练体验，请及时续费。\n\n感谢您对我们搏击俱乐部的支持！";
+                $('#reminderMessage').val(defaultMessage);
+            });
+
+            // 发送提醒
+            $('#sendReminderBtn').click(function () {
+                var account = $('#memberAccount').val();
+                var phone = $('#memberPhone').val();
+                var message = $('#reminderMessage').val();
+
+                if (!account || !message) {
+                    alert('会员账号和提醒消息不能为空！');
+                    return;
+                }
+
+                // 显示加载状态
+                var $btn = $(this);
+                var originalText = $btn.html();
+                $btn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> 发送中...');
+                $btn.prop('disabled', true);
+
+                // 通过AJAX发送到后端
+                $.ajax({
+                    url: '/member/sendReminder',
+                    type: 'POST',
+                    data: {
+                        memberAccount: account,
+                        message: message
+                    },
+                    contentType: 'application/x-www-form-urlencoded',
+                    success: function (response) {
+                        console.log('发送提醒响应:', response);
+                        if (response && response.success) {
+                            // 提醒发送成功
+                            $('#reminderModal').modal('hide');
+
+                            // 显示成功模态框
+                            $('#successMessage').text('提醒已成功发送至会员 ' + account + '（' + phone + '）');
+                            $('#successModal').modal('show');
+
+                            // 3秒后自动关闭成功提示
+                            setTimeout(function () {
+                                $('#successModal').modal('hide');
+                            }, 3000);
+
+                            // 添加成功消息到页面顶部
+                            var successAlert = '<div class="alert alert-success alert-dismissible fade show" role="alert">' +
+                                '<i class="fas fa-check-circle me-1"></i>' +
+                                '提醒已成功发送至会员 ' + account + '（' + phone + '）' +
+                                '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>' +
+                                '</div>';
+                            $('#alertContainer').html(successAlert);
+
+                            // 滚动到页面顶部以显示消息
+                            $('html, body').animate({ scrollTop: 0 }, 'slow');
+                        } else {
+                            // 提醒发送失败
+                            var errorMsg = response && response.message ? response.message : '未知错误';
+                            alert('发送失败: ' + errorMsg);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('发送提醒错误:', status, error);
+                        alert('发送失败: 服务器错误 - ' + status);
+                    },
+                    complete: function () {
+                        // 恢复按钮状态
+                        $btn.html(originalText);
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+
+            // 打开批量发送提醒模态框
+            $('#sendBatchRemindersBtn').click(function () {
+                $('#batchReminderModal').modal('show');
+            });
+
+            // 批量发送提醒
+            $('#sendBatchBtn').click(function () {
+                var messageTemplate = $('#messageTemplate').val();
+
+                if (!messageTemplate || messageTemplate.trim() === '') {
+                    alert('提醒消息模板不能为空！');
+                    return;
+                }
+
+                // 关闭输入模态框
+                $('#batchReminderModal').modal('hide');
+
+                // 显示结果模态框
+                $('#batchResultModal').modal('show');
+
+                // 显示加载状态
+                $('#batchResultContent').html('<div class="text-center">' +
+                    '<div class="spinner-border text-primary" role="status">' +
+                    '<span class="visually-hidden">加载中...</span>' +
+                    '</div>' +
+                    '<p>正在发送提醒，请稍候...</p>' +
+                    '</div>');
+
+                // 发送AJAX请求
+                $.ajax({
+                    url: '/member/sendBatchReminders',
+                    type: 'POST',
+                    data: {
+                        messageTemplate: messageTemplate
+                    },
+                    contentType: 'application/x-www-form-urlencoded',
+                    success: function (response) {
+                        console.log('批量发送响应:', response);
+
+                        if (response && response.success) {
+                            var resultHtml = '<div class="alert alert-success">' +
+                                '<h5><i class="fas fa-check-circle me-2"></i>批量发送完成</h5>' +
+                                '<p>' + response.message + '</p>' +
+                                '<p>共处理: <strong>' + response.totalCount + '</strong> 位会员</p>' +
+                                '<p>成功: <strong>' + response.successCount + '</strong>, ' +
+                                '失败: <strong>' + response.failCount + '</strong></p>' +
+                                '</div>';
+
+                            if (response.successCount > 0) {
+                                resultHtml += '<div class="mt-3">' +
+                                    '<h6>成功发送列表:</h6>' +
+                                    '<ul class="list-group">';
+
+                                for (var i = 0; i < response.successList.length; i++) {
+                                    resultHtml += '<li class="list-group-item">' +
+                                        '<i class="fas fa-check-circle text-success me-2"></i>' +
+                                        response.successList[i] + '</li>';
+                                }
+
+                                resultHtml += '</ul>' +
+                                    '</div>';
+                            }
+
+                            if (response.failCount > 0) {
+                                resultHtml += '<div class="mt-3">' +
+                                    '<h6>发送失败列表:</h6>' +
+                                    '<ul class="list-group">';
+
+                                for (var i = 0; i < response.failList.length; i++) {
+                                    resultHtml += '<li class="list-group-item">' +
+                                        '<i class="fas fa-times-circle text-danger me-2"></i>' +
+                                        response.failList[i] + '</li>';
+                                }
+
+                                resultHtml += '</ul>' +
+                                    '</div>';
+                            }
+
+                            $('#batchResultContent').html(resultHtml);
+
+                            // 添加成功消息到页面顶部
+                            var successAlert = '<div class="alert alert-success alert-dismissible fade show" role="alert">' +
+                                '<i class="fas fa-check-circle me-1"></i>' +
+                                '批量发送完成: 共 ' + response.successCount + ' 条提醒发送成功' +
+                                '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>' +
+                                '</div>';
+                            $('#alertContainer').html(successAlert);
+                        } else {
+                            var errorMsg = response && response.message ? response.message : '未知错误';
+                            $('#batchResultContent').html('<div class="alert alert-danger">' +
+                                '<h5><i class="fas fa-exclamation-triangle me-2"></i>批量发送失败</h5>' +
+                                '<p>' + errorMsg + '</p>' +
+                                '</div>');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('批量发送错误:', status, error);
+                        $('#batchResultContent').html('<div class="alert alert-danger">' +
+                            '<h5><i class="fas fa-exclamation-triangle me-2"></i>发送失败</h5>' +
+                            '<p>服务器错误: ' + status + '</p>' +
+                            '</div>');
+                    }
+                });
+            });
+        });
+
+        function sendReminder(btn) {
+            var account = $(btn).data('account');
+            var name = $(btn).data('name');
+            var phone = $(btn).data('phone');
+            var expire = $(btn).data('expire');
+
+            $('#memberAccount').val(account);
+            $('#memberName').val(name);
+            $('#memberPhone').val(phone);
+            $('#expireDate').val(expire);
+
+            var defaultMessage = "尊敬的" + name + "会员，您好！\n\n您的会员卡将于" + expire + "到期，为了不影响您的训练体验，请及时续费。\n\n感谢您对我们搏击俱乐部的支持！";
+            $('#reminderMessage').val(defaultMessage);
+
+            $('#reminderModal').modal('show');
+        }
+    </script>
+
+</body>
+
+</html>

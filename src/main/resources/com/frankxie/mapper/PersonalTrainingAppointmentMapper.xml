@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.frankxie.mapper.PersonalTrainingAppointmentMapper">
+
+    <resultMap id="PersonalTrainingAppointmentResultMap" type="com.frankxie.pojo.PersonalTrainingAppointment">
+        <id property="appointmentId" column="appointment_id"/>
+        <result property="memberAccount" column="member_account"/>
+        <result property="coachAccount" column="coach_account"/>
+        <result property="appointmentDate" column="appointment_date"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="status" column="status"/>
+        <result property="remarks" column="remarks"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="memberName" column="member_name"/>
+        <result property="coachName" column="coach_name"/>
+        <result property="coachPhone" column="coach_phone"/>
+        <result property="coachPosition" column="coach_position"/>
+    </resultMap>
+
+    <sql id="AppointmentJoinColumns">
+        a.appointment_id,
+        a.member_account,
+        a.coach_account,
+        a.appointment_date,
+        a.start_time,
+        a.end_time,
+        a.status,
+        a.remarks,
+        a.created_at,
+        a.updated_at,
+        m.member_name,
+        e.employee_name AS coach_name,
+        e.employee_phone AS coach_phone,
+        e.staff AS coach_position
+    </sql>
+
+    <select id="findAll" resultMap="PersonalTrainingAppointmentResultMap">
+        SELECT <include refid="AppointmentJoinColumns" />
+        FROM personal_training_appointment a
+        LEFT JOIN member m ON a.member_account = m.member_account
+        LEFT JOIN employee e ON a.coach_account = e.employee_account
+        ORDER BY a.appointment_date DESC, a.start_time DESC
+    </select>
+
+    <select id="selectByMemberAccount" resultMap="PersonalTrainingAppointmentResultMap">
+        SELECT <include refid="AppointmentJoinColumns" />
+        FROM personal_training_appointment a
+        LEFT JOIN member m ON a.member_account = m.member_account
+        LEFT JOIN employee e ON a.coach_account = e.employee_account
+        WHERE a.member_account = #{memberAccount}
+        ORDER BY a.appointment_date DESC, a.start_time DESC
+    </select>
+
+    <select id="selectByCoachAccount" resultMap="PersonalTrainingAppointmentResultMap">
+        SELECT <include refid="AppointmentJoinColumns" />
+        FROM personal_training_appointment a
+        LEFT JOIN member m ON a.member_account = m.member_account
+        LEFT JOIN employee e ON a.coach_account = e.employee_account
+        WHERE a.coach_account = #{coachAccount}
+        ORDER BY a.appointment_date DESC, a.start_time DESC
+    </select>
+
+    <select id="selectById" resultMap="PersonalTrainingAppointmentResultMap">
+        SELECT <include refid="AppointmentJoinColumns" />
+        FROM personal_training_appointment a
+        LEFT JOIN member m ON a.member_account = m.member_account
+        LEFT JOIN employee e ON a.coach_account = e.employee_account
+        WHERE a.appointment_id = #{appointmentId}
+    </select>
+
+    <select id="selectConflictAppointments" resultMap="PersonalTrainingAppointmentResultMap">
+        SELECT <include refid="AppointmentJoinColumns" />
+        FROM personal_training_appointment a
+        LEFT JOIN member m ON a.member_account = m.member_account
+        LEFT JOIN employee e ON a.coach_account = e.employee_account
+        WHERE a.coach_account = #{coachAccount}
+          AND a.appointment_date = #{appointmentDate}
+          AND a.status != 'cancelled'
+          AND a.start_time &lt; #{endTime}
+          AND a.end_time &gt; #{startTime}
+          <if test="excludeAppointmentId != null">
+              AND a.appointment_id != #{excludeAppointmentId}
+          </if>
+        ORDER BY a.start_time ASC
+    </select>
+
+    <insert id="insertAppointment" parameterType="com.frankxie.pojo.PersonalTrainingAppointment" useGeneratedKeys="true" keyProperty="appointmentId">
+        INSERT INTO personal_training_appointment (
+            member_account,
+            coach_account,
+            appointment_date,
+            start_time,
+            end_time,
+            status,
+            remarks,
+            created_at,
+            updated_at
+        ) VALUES (
+            #{memberAccount},
+            #{coachAccount},
+            #{appointmentDate},
+            #{startTime},
+            #{endTime},
+            #{status},
+            #{remarks},
+            NOW(),
+            NOW()
+        )
+    </insert>
+
+    <update id="updateAppointment" parameterType="com.frankxie.pojo.PersonalTrainingAppointment">
+        UPDATE personal_training_appointment
+        SET coach_account = #{coachAccount},
+            appointment_date = #{appointmentDate},
+            start_time = #{startTime},
+            end_time = #{endTime},
+            status = #{status},
+            remarks = #{remarks},
+            updated_at = NOW()
+        WHERE appointment_id = #{appointmentId}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE personal_training_appointment
+        SET status = #{status},
+            updated_at = NOW()
+        WHERE appointment_id = #{appointmentId}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM personal_training_appointment WHERE appointment_id = #{appointmentId}
+    </delete>
+</mapper>
